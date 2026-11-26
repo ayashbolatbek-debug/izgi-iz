@@ -1,0 +1,3338 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="vitals">
+  <title>ІЗГІ ІЗ — Жақсылық картасы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=HU3AzG0JVSzeDaHAywVvk0Whit5v7VY2DqyRLopPgc4W-SleAFjvk7GQvW3qtz5skv5ZSWIRgY-P3Zuz3_uF_smpXx1pJfe6d6kfr4N2g4XTkTxDXEMKacNKqHDWK4ZUeCspM-slLUrvlVzbEZAoLbuIremu4OXgVmhHdqR6h3L4Fx-Wlw2aEFKOzh901UOyM8cMlGNdd23Gz-nN7aG1hbSYGIvzKbVHswLIw4zT1jD8LNiYy6ZSIGVwDcNOR7UAKn8rkoTKUIvBNLjrzPF7wrQQeCtwde-GygzV6vDg0ZIwf6_D41boXbM2MHAPUUCWHMvxKZYuzquO5ECA4v81Hy7FtRkAAYvRKJgOtUvCA-qI_qF-A-SLQ67PN8G_RQ2wyJv-kD0VqHYlAGwR6wfdUIhJ9JpLHuukLRG41RvkRlC8i0u3fPyT2beJF4Tl5Ang7NzpEkAnmFZuW8lqsuH19vwvIAJUDXYE13KLlDUIn-iv28IGBKrlPJzld8ibUMK-kLMN0q5vzQzb2WwWnlT9e-LwhgGTX9F_oQXMEil5RWfwObgsKoTco_jxyIAsbtSNk1eHjqi5JjobWXCUyu2zSC88tlEwec3mszAUXaEKhtO-o_or5zalQXoD_jUSxaN8laucNV-HZhFhL6T8qQQMZQ" charset="UTF-8"></script><script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Vitals base + User palette (ақ, көгілдір, жасыл, изумруд) */
+      --background: #ffffff;
+      --surface-container-low: #f0f9fc;
+      --surface-container: #e0f3f8;
+      --surface-container-high: #cce9f2;
+      --surface-emerald-low: #ecfdf5;
+      --surface-emerald: #d1fae5;
+
+      /* Text */
+      --on-surface: #0f2933;
+      --on-surface-variant: #3b5864;
+
+      /* Rules */
+      --outline: #6b8a96;
+      --outline-variant: #cfe3ea;
+      --outline-emerald: #a7f3d0;
+
+      /* Accents (WCAG AA checked) */
+      --primary: #0369a1;
+      --primary-hover: #075985;
+      --on-primary: #ffffff;
+      --primary-container: #e0f2fe;
+      --on-primary-container: #0c4a6e;
+
+      --emerald: #047857;
+      --emerald-hover: #065f46;
+      --emerald-bright: #10b981;
+      --emerald-container: #d1fae5;
+      --on-emerald-container: #064e3b;
+
+      --secondary: #065f46;
+      --tertiary: #15803d;
+      --tertiary-container: #dcfce7;
+      --on-tertiary-container: #14532d;
+
+      --error: #b91c1c;
+      --error-container: #fee2e2;
+      --on-error: #ffffff;
+
+      /* Semantic tokens */
+      --positive: #047857;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --on-warning-container: #78350f;
+      --focus: #0369a1;
+
+      /* Data series for 6 values */
+      --data-1: #0369a1;
+      --data-2: #047857;
+      --data-3: #15803d;
+      --data-4: #0e7490;
+      --data-5: #b45309;
+      --data-6: #0284c7;
+      --data-context: #cbd5e1;
+
+      /* Tree illustration tokens */
+      --tree-trunk: #5b4636;
+      --tree-trunk-dark: #433226;
+      --tree-hill-back: #d1fae5;
+      --tree-hill-front: #a7f3d0;
+      --tree-sky: #f0f9ff;
+      --tree-heart: #047857;
+
+      /* Fonts (Kazakh Cyrillic first) */
+      --font-headline: 'Montserrat', 'Noto Sans', sans-serif;
+      --font-body: 'Noto Sans', sans-serif;
+      --font-label: 'Noto Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-xl: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--emerald);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 2px 6px rgba(15, 41, 51, 0.05), 0 10px 24px rgba(3, 105, 161, 0.06);
+      --shadow-emerald: 0 6px 20px rgba(4, 120, 87, 0.16);
+      --shadow-primary: 0 6px 20px rgba(3, 105, 161, 0.16);
+
+      /* Type scale (dashboard/tool balanced) */
+      --display-size: clamp(1.85rem, 1.4rem + 1.5vw, 2.5rem);
+      --headline-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.75rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 440ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page Shell */
+    .page-shell {
+      border-top: var(--top-bar);
+      background: var(--background);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1220px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Header & Nav */
+    .site-header {
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded);
+      background: var(--emerald-container);
+      border: 1px solid var(--outline-emerald);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--emerald);
+      flex-shrink: 0;
+    }
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .brand-name {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .brand-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background-color: var(--surface-container);
+      color: var(--primary);
+    }
+    .nav-link.is-teacher {
+      background-color: var(--emerald-container);
+      color: var(--on-emerald-container);
+    }
+    .nav-link.is-teacher:hover {
+      background-color: var(--emerald);
+      color: var(--on-primary);
+    }
+
+    /* Typography helpers */
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--emerald);
+      background: var(--surface-emerald-low);
+      border: 1px solid var(--outline-emerald);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    h1.hero-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 var(--space-md) 0;
+      letter-spacing: 0;
+    }
+    .hero-accent {
+      color: var(--emerald);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+    .section-lede {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      line-height: 1.2;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+    .btn-emerald {
+      background-color: var(--emerald);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-emerald);
+    }
+    .btn-emerald:hover:not(:disabled) {
+      background-color: var(--emerald-hover);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background-color: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+    }
+    .btn-outline-emerald {
+      background-color: var(--background);
+      color: var(--emerald);
+      border-color: var(--emerald);
+    }
+    .btn-outline-emerald:hover:not(:disabled) {
+      background-color: var(--surface-emerald-low);
+    }
+    .btn-danger-outline {
+      background-color: var(--background);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background-color: var(--error-container);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      font-size: 0.85rem;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Status cards (Vitals treatment 1) */
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .status-card[data-status="emerald"] { border-left-color: var(--emerald); }
+    .status-card[data-status="green"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="warning"] { border-left-color: var(--warning); }
+    .status-card[data-status="error"] { border-left-color: var(--error); }
+
+    /* Chips (Vitals treatment 4) */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      background: var(--emerald-container);
+      color: var(--on-emerald-container);
+      white-space: nowrap;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="pending"] {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+    .chip[data-status="rejected"] {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .chip[data-status="green"] {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Hero section */
+    .hero-band {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-lede {
+      font-size: 1.05rem;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 2rem;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .kpi-caption {
+      font-size: 0.8rem;
+      color: var(--emerald);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+
+    /* Section bands */
+    .band-wash {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-xl);
+    }
+    .band-emerald {
+      background: var(--surface-emerald-low);
+      border: 1px solid var(--outline-emerald);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-xl);
+    }
+
+    /* Section 2: Mission + Form */
+    .mission-form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .mission-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .mission-highlight {
+      background: var(--background);
+      border: 1px solid var(--outline-emerald);
+      border-left: 5px solid var(--emerald);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .mission-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.25rem;
+      margin: var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .mission-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .mission-mini {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .mission-mini:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .mission-mini.is-active {
+      background: var(--surface-emerald-low);
+      border-color: var(--emerald);
+    }
+
+    /* Form Controls */
+    .form-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .form-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+    .input-control, .select-control, .textarea-control {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      transition: box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .select-control { padding-right: 36px; }
+    .textarea-control {
+      min-height: 86px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .input-control:focus, .select-control:focus, .textarea-control:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.25);
+      border-color: var(--primary);
+    }
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .preset-chip {
+      min-height: 36px;
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-primary-container);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .preset-chip:hover {
+      background: var(--surface-container);
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+    .inline-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+    }
+    .inline-feedback.is-visible { display: flex; align-items: flex-start; gap: 10px; }
+    .inline-feedback.is-success {
+      background: var(--emerald-container);
+      color: var(--on-emerald-container);
+      border: 1px solid var(--outline-emerald);
+    }
+    .inline-feedback.is-error {
+      background: var(--error-container);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+
+    /* Section 3: Goodness Tree */
+    .tree-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: stretch;
+    }
+    .tree-stage {
+      background: var(--background);
+      border: 1px solid var(--outline-emerald);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--card-lift);
+    }
+    .tree-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .tree-svg-wrap {
+      background: var(--tree-sky);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      overflow: hidden;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tree-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .tree-leaf {
+      cursor: pointer;
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .tree-leaf:hover, .tree-leaf:focus-visible {
+      transform: scale(1.18);
+    }
+    .tree-leaf.is-selected .leaf-ring {
+      opacity: 1;
+    }
+    .leaf-ring {
+      opacity: 0;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    @keyframes leafSprout {
+      0% { transform: scale(0.15) rotate(-18deg); opacity: 0; }
+      65% { transform: scale(1.22) rotate(6deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .tree-leaf.is-new {
+      animation: leafSprout 0.65s var(--ease-out) both;
+    }
+    .tree-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: var(--rounded-full);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .leaf-inspector {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: 5px solid var(--emerald);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      box-shadow: var(--card-lift);
+    }
+    .reflection-quote {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-style: italic;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Section 4: Goodness Map & Charts */
+    .filter-bar {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+    }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .chart-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .chart-box {
+      position: relative;
+      min-height: 290px;
+      height: 290px;
+      width: 100%;
+    }
+    .deed-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .deed-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: 4px solid var(--emerald);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      box-shadow: var(--card-lift);
+    }
+    .deed-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .deed-meta {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 5: 6 Adal Azamat Values */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .value-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      box-shadow: var(--card-lift);
+    }
+    .value-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .value-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: 4px 10px;
+      border-radius: var(--rounded);
+    }
+    .value-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.125rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .value-details {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: none;
+    }
+    .value-details.is-open { display: block; }
+
+    /* Section 6: Teacher Cabinet */
+    .teacher-auth-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .teacher-dashboard {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .teacher-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-emerald);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .teacher-panels {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .mod-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .mod-tab {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .mod-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .mod-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .mod-item {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: 4px solid var(--warning);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .mod-item[data-status="approved"] { border-left-color: var(--emerald); }
+    .mod-item[data-status="rejected"] { border-left-color: var(--error); }
+
+    /* Section 7: QR Code */
+    .qr-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .qr-grid.is-projector {
+      grid-template-columns: 1fr;
+    }
+    .qr-poster {
+      background: var(--background);
+      border: 2px solid var(--emerald);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+      box-shadow: var(--card-lift);
+    }
+    .qr-svg-frame {
+      background: var(--background);
+      padding: var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 280px;
+      width: 100%;
+    }
+    .qr-grid.is-projector .qr-svg-frame {
+      max-width: 360px;
+    }
+    .qr-steps {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .qr-step {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .qr-step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Empty state */
+    .empty-state {
+      background: var(--background);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      padding: var(--space-xl) var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+    }
+    .footer-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 960px) {
+      .hero-band,
+      .mission-form-grid,
+      .tree-layout,
+      .charts-grid,
+      .teacher-auth-box,
+      .teacher-panels,
+      .qr-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .site-header { padding: var(--space-sm) var(--space-md); }
+      .hero-band, .band-wash, .band-emerald { padding: var(--space-md); }
+      .form-row-2, .kpi-grid { grid-template-columns: 1fr; }
+      .top-nav { width: 100%; }
+      .nav-link { padding: 0 var(--space-sm); font-size: 0.82rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Header & Navigation -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#basty" class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14 24.5C14 24.5 5 18.8 5 11.5C5 8.1 7.6 5.5 10.7 5.5C12.4 5.5 13.5 6.4 14 7.3C14.5 6.4 15.6 5.5 17.3 5.5C20.4 5.5 23 8.1 23 11.5C23 18.8 14 24.5 14 24.5Z" stroke="currentColor" stroke-width="2.1" fill="currentColor" fill-opacity="0.14"/>
+              <path d="M14 19.5V11M14 14.5L17 12M14 16L11 13.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-text-group">
+            <span class="brand-name">ІЗГІ ІЗ — Жақсылық картасы</span>
+            <span class="brand-sub">«Адал азамат» мектептік цифрлық кеңістігі</span>
+          </span>
+        </a>
+
+        <nav class="top-nav" aria-label="Негізгі бөлімдер">
+          <a class="nav-link" href="#tirkelu">Миссия және тіркеу</a>
+          <a class="nav-link" href="#agash">Жақсылық ағашы</a>
+          <a class="nav-link" href="#karta">Жақсылық картасы</a>
+          <a class="nav-link" href="#qundylyqtar">6 құндылық</a>
+          <a class="nav-link" href="#qrcode">QR-код</a>
+          <a class="nav-link is-teacher" href="#mugalim" id="nav-teacher-badge">
+            <i data-lucide="shield-check" aria-hidden="true" style="width:16px;height:16px;"></i>
+            <span>Мұғалім кабинеті</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-grid">
+      <!-- 1. Басты бет (Hero) -->
+      <section id="basty" class="hero-band reveal-section" aria-labelledby="hero-heading">
+        <div>
+          <span class="kicker">
+            <i data-lucide="sprout" aria-hidden="true" style="width:15px;height:15px;"></i>
+            <span>«Адал азамат» біртұтас тәрбие бағдарламасы</span>
+          </span>
+          <h1 id="hero-heading" class="hero-title">
+            Жақсылық жаса — <span class="hero-accent">із қалдыр!</span>
+          </h1>
+          <p class="hero-lede">
+            Оқушылардың күнделікті ізгі істерін, өзара қамқорлығы мен жауапкершілік қадамдарын біріктіретін интерактивті мектеп порталы. Әрбір тіркелген жақсы іс «Жақсылық ағашында» жаңа жапырақ болып бүршік жарады және мұғалім кабинетінде көрінеді.
+          </p>
+          <div class="btn-row">
+            <a href="#tirkelu" class="btn btn-emerald">
+              <i data-lucide="heart-handshake" aria-hidden="true" style="width:18px;height:18px;"></i>
+              <span>Жақсы істі тіркеу</span>
+            </a>
+            <a href="#agash" class="btn btn-outline">
+              <i data-lucide="trees" aria-hidden="true" style="width:18px;height:18px;"></i>
+              <span>Жақсылық ағашы</span>
+            </a>
+            <a href="#qrcode" class="btn btn-outline-emerald">
+              <i data-lucide="qr-code" aria-hidden="true" style="width:18px;height:18px;"></i>
+              <span>QR-код</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="kpi-grid" aria-label="Мектеп бойынша жалпы көрсеткіштер">
+          <div class="status-card" data-status="emerald">
+            <div class="kpi-label">Мақұлданған ізгі істер</div>
+            <div class="kpi-value" id="kpi-approved">0</div>
+            <div class="kpi-caption">Мұғалім растаған игі істер</div>
+          </div>
+          <div class="status-card" data-status="green">
+            <div class="kpi-label">Ағаштағы жапырақтар</div>
+            <div class="kpi-value" id="kpi-leaves">0</div>
+            <div class="kpi-caption">Жанданған ізгі із саны</div>
+          </div>
+          <div class="status-card">
+            <div class="kpi-label">Белсенді сыныптар</div>
+            <div class="kpi-value" id="kpi-grades">0</div>
+            <div class="kpi-caption">1–11 сыныптар арасында</div>
+          </div>
+          <div class="status-card" data-status="warning">
+            <div class="kpi-label">Мұғалім тексерісінде</div>
+            <div class="kpi-value" id="kpi-pending">0</div>
+            <div class="kpi-caption">Кезектегі жаңа жазбалар</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Бүгінгі миссия және жақсы істі тіркеу формасы -->
+      <section id="tirkelu" class="band-wash reveal-section" aria-labelledby="tirkelu-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="tirkelu-heading" class="section-title">Бүгінгі миссия және жақсы істі тіркеу</h2>
+            <p class="section-lede">Күн миссиясын орындап немесе өз бастамаңмен жасаған ізгі ісіңді тірке. Жазбаң ағашта жаңа жапырақ болып шығып, мұғалім ноутбугіне түседі.</p>
+          </div>
+          <span class="chip" data-status="info" id="active-mission-count-chip">Бүгінгі миссия: 0 орындау</span>
+        </div>
+
+        <div class="mission-form-grid">
+          <!-- Left: Today's Mission -->
+          <div class="mission-panel">
+            <div class="mission-highlight">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <span class="chip">
+                  <i data-lucide="compass" aria-hidden="true" style="width:14px;height:14px;"></i>
+                  <span>Бүгінгі белсенді миссия</span>
+                </span>
+                <span class="deed-meta" id="active-mission-date">26.11.2026</span>
+              </div>
+              <h3 class="mission-title" id="active-mission-title">Миссия жүктелуде…</h3>
+              <p id="active-mission-desc" style="margin:0 0 var(--space-md) 0; color: var(--on-surface-variant);"></p>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+                <span class="chip" data-status="info" id="active-mission-value-chip">Құндылық</span>
+                <button type="button" class="btn btn-sm btn-outline-emerald" onclick="applyMissionToForm()">
+                  <i data-lucide="sparkles" aria-hidden="true" style="width:15px;height:15px;"></i>
+                  <span>Миссияны формаға енгізу</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="status-card">
+              <div style="font-weight:700;margin-bottom:var(--space-sm);color:var(--on-surface);">Мектептегі өзекті миссиялар</div>
+              <div class="mission-list" id="mission-quick-list"></div>
+            </div>
+          </div>
+
+          <!-- Right: Student Registration Form -->
+          <div class="form-card">
+            <form id="deed-form" class="form-grid" onsubmit="handleDeedSubmit(event)" novalidate>
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="student-grade">1. Сыныбы</label>
+                  <select id="student-grade" class="select-control" required>
+                    <option value="">Сыныпты таңдаңыз…</option>
+                    <option value="1">1-сынып</option>
+                    <option value="2">2-сынып</option>
+                    <option value="3">3-сынып</option>
+                    <option value="4">4-сынып</option>
+                    <option value="5">5-сынып</option>
+                    <option value="6">6-сынып</option>
+                    <option value="7">7-сынып</option>
+                    <option value="8">8-сынып</option>
+                    <option value="9">9-сынып</option>
+                    <option value="10">10-сынып</option>
+                    <option value="11">11-сынып</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="student-section">Сынып тобы (литерасы)</label>
+                  <select id="student-section" class="select-control">
+                    <option value="А">«А» тобы</option>
+                    <option value="Ә">«Ә» тобы</option>
+                    <option value="Б">«Б» тобы</option>
+                    <option value="В">«В» тобы</option>
+                    <option value="Г">«Г» тобы</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="student-name">Оқушы есімі немесе инициалы (міндетті емес)</label>
+                <input type="text" id="student-name" class="input-control" maxlength="50" placeholder="Мысалы: Әлихан С. (бос қалдыруға болады)">
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="deed-type">2. Жасаған жақсы ісінің түрі</label>
+                <input type="text" id="deed-type" class="input-control" maxlength="90" required placeholder="Мысалы: Экологиялық қамқорлық («Таза Қазақстан»)">
+                <div class="preset-chips" aria-label="Дайын жақсы іс түрлері">
+                  <button type="button" class="preset-chip" onclick="pickDeedType(`Табиғатқа қамқорлық («Таза Қазақстан»)`)">Таза Қазақстан</button>
+                  <button type="button" class="preset-chip" onclick="pickDeedType(`Сыныптасқа оқуда көмек («Қамқор»)`)">Оқуда көмек</button>
+                  <button type="button" class="preset-chip" onclick="pickDeedType(`Адал еңбек және кезекшілік («Еңбегі адал – жас өрен»)`)">Адал еңбек</button>
+                  <button type="button" class="preset-chip" onclick="pickDeedType(`Құқықтық тәртіп және әділдік үлгісі`)">Тәртіп үлгісі</button>
+                  <button type="button" class="preset-chip" onclick="pickDeedType(`Шығармашылық және жаңашыл бастама («Smart Bala»)`)">Жаңашыл бастама</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="deed-value">3. Қай құндылыққа сәйкес келетіні («Адал азамат»)</label>
+                <select id="deed-value" class="select-control" required>
+                  <option value="">Құндылықты таңдаңыз…</option>
+                  <option value="patriotism">1. Тәуелсіздік және отаншылдық</option>
+                  <option value="unity">2. Бірлік және ынтымақ</option>
+                  <option value="justice">3. Әділдік және жауапкершілік</option>
+                  <option value="law">4. Заң және тәртіп</option>
+                  <option value="diligence">5. Еңбекқорлық және кәсіби біліктілік</option>
+                  <option value="creativity">6. Жасампаздық және жаңашылдық</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="deed-desc">4. Жақсы ісінің қысқаша сипаттамасы</label>
+                <textarea id="deed-desc" class="textarea-control" maxlength="320" required placeholder="Нақты не істедіңіз? Қысқаша әрі түсінікті баяндаңыз…"></textarea>
+                <span class="field-hint">Кемінде 10 таңба жазыңыз.</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="deed-learned">5. Осы әрекеттен не үйренгені</label>
+                <textarea id="deed-learned" class="textarea-control" maxlength="260" required placeholder="Бұл іс сізге қандай ой салды, не нәрсеге үйретті?"></textarea>
+              </div>
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="deed-is-mission">
+                <span>Бүгінгі миссия аясында орындадым</span>
+              </label>
+
+              <div id="deed-form-feedback" class="inline-feedback" role="status" aria-live="polite"></div>
+
+              <div class="btn-row">
+                <button type="submit" class="btn btn-emerald">
+                  <i data-lucide="leaf" aria-hidden="true" style="width:18px;height:18px;"></i>
+                  <span>Жақсы істі жіберу және жапырақ өсіру</span>
+                </button>
+                <button type="button" class="btn btn-outline" onclick="clearDeedForm()">Тазарту</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Жақсылық ағашы -->
+      <section id="agash" class="band-emerald reveal-section" aria-labelledby="agash-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="agash-heading" class="section-title">Жақсылық ағашы</h2>
+            <p class="section-lede">Әрбір жапырақ — оқушының нақты игі ісі. Мақұлданған істер қанық изумруд жапыраққа айналады, ал жаңа өтінімдер бүршік болып көрінеді. Кез келген жапырақты басып оқыңыз.</p>
+          </div>
+          <span class="chip" id="tree-count-chip">0 жапырақ</span>
+        </div>
+
+        <div class="tree-layout">
+          <div class="tree-stage">
+            <div class="tree-toolbar">
+              <div class="btn-row">
+                <button type="button" class="mod-tab is-active" data-tree-filter="all" onclick="setTreeFilter('all', this)">Барлық жапырақ</button>
+                <button type="button" class="mod-tab" data-tree-filter="approved" onclick="setTreeFilter('approved', this)">Мақұлданған</button>
+                <button type="button" class="mod-tab" data-tree-filter="pending" onclick="setTreeFilter('pending', this)">Жаңа бүршік</button>
+              </div>
+              <span class="deed-meta" id="tree-mode-note">Жапырақты таңдау үшін басыңыз</span>
+            </div>
+
+            <div class="tree-svg-wrap">
+              <svg id="goodness-tree-svg" class="tree-svg" viewBox="0 0 760 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Жақсылық ағашының интерактивті бейнесі">
+                <defs>
+                  <linearGradient id="skyWashGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--primary-container)"/>
+                    <stop offset="100%" stop-color="var(--background)"/>
+                  </linearGradient>
+                  <linearGradient id="canopySoftGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="var(--emerald-container)" stop-opacity="0.72"/>
+                    <stop offset="100%" stop-color="var(--surface-container-high)" stop-opacity="0.5"/>
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="760" height="520" fill="url(#skyWashGrad)"/>
+                <!-- Soft canopy aura -->
+                <ellipse cx="380" cy="215" rx="265" ry="165" fill="url(#canopySoftGrad)"/>
+                <ellipse cx="240" cy="240" rx="140" ry="105" fill="var(--emerald-container)" fill-opacity="0.45"/>
+                <ellipse cx="520" cy="235" rx="145" ry="108" fill="var(--surface-container)" fill-opacity="0.6"/>
+
+                <!-- Hills -->
+                <path d="M0 445 Q190 400 380 432 Q570 460 760 422 L760 520 L0 520 Z" fill="var(--tree-hill-back)"/>
+                <path d="M0 462 Q220 426 420 456 Q610 480 760 448 L760 520 L0 520 Z" fill="var(--tree-hill-front)"/>
+
+                <!-- Trunk & organic branches -->
+                <g stroke="var(--tree-trunk)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M342 465 Q360 390 364 310 Q365 255 376 210 Q388 265 394 315 Q402 395 422 465 Z" fill="var(--tree-trunk)" stroke="none"/>
+                  <path d="M372 340 Q310 305 245 275 Q200 255 165 225" stroke-width="14"/>
+                  <path d="M385 330 Q450 295 515 268 Q565 248 600 218" stroke-width="14"/>
+                  <path d="M374 282 Q325 225 275 180 Q240 148 212 128" stroke-width="11"/>
+                  <path d="M384 276 Q435 222 485 178 Q522 145 552 126" stroke-width="11"/>
+                  <path d="M379 250 Q378 180 378 118 Q378 90 382 72" stroke-width="10"/>
+                  <path d="M275 288 Q210 300 155 295" stroke-width="8"/>
+                  <path d="M485 280 Q550 292 608 288" stroke-width="8"/>
+                  <path d="M312 214 Q255 215 202 204" stroke-width="7"/>
+                  <path d="M446 210 Q505 212 560 202" stroke-width="7"/>
+                  <path d="M378 168 Q332 135 292 108" stroke-width="6"/>
+                  <path d="M380 164 Q428 132 468 106" stroke-width="6"/>
+                </g>
+
+                <!-- Heart carved at the core of trunk -->
+                <path d="M380 388 C380 388 367 379 367 370 C367 365 371 362 375 362 C377.5 362 379.2 363.5 380 365 C380.8 363.5 382.5 362 385 362 C389 362 393 365 393 370 C393 379 380 388 380 388 Z" fill="var(--emerald-container)" stroke="var(--emerald)" stroke-width="1.5"/>
+
+                <!-- Dynamic Leaves Layer -->
+                <g id="tree-leaves-layer"></g>
+              </svg>
+            </div>
+
+            <div class="tree-legend" aria-label="Жапырақ түстерінің мағынасы">
+              <span class="legend-item"><span class="legend-dot" style="background:var(--data-1);"></span>Отаншылдық</span>
+              <span class="legend-item"><span class="legend-dot" style="background:var(--data-2);"></span>Бірлік</span>
+              <span class="legend-item"><span class="legend-dot" style="background:var(--data-3);"></span>Әділдік</span>
+              <span class="legend-item"><span class="legend-dot" style="background:var(--data-4);"></span>Заң мен тәртіп</span>
+              <span class="legend-item"><span class="legend-dot" style="background:var(--data-5);"></span>Еңбекқорлық</span>
+              <span class="legend-item"><span class="legend-dot" style="background:var(--data-6);"></span>Жасампаздық</span>
+            </div>
+          </div>
+
+          <!-- Adjacent Leaf Inspector -->
+          <aside class="leaf-inspector" aria-label="Таңдалған жапырақ мәліметі">
+            <div id="leaf-inspector-body">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:var(--space-sm);">
+                <span class="chip" id="inspector-grade-chip">Сынып</span>
+                <span class="chip" data-status="info" id="inspector-status-chip">Мәртебесі</span>
+              </div>
+              <div style="margin-bottom:var(--space-sm);">
+                <span class="deed-meta" id="inspector-date">Күні</span>
+                <h3 id="inspector-type" style="font-family:var(--font-headline);font-weight:800;font-size:1.2rem;margin:4px 0;">Жапырақты таңдаңыз</h3>
+                <span class="chip" data-status="green" id="inspector-value-chip">Құндылық</span>
+              </div>
+              <p id="inspector-desc" style="margin:var(--space-md) 0; color:var(--on-surface);"></p>
+              <div>
+                <div class="kpi-label">Осы әрекеттен не үйрендім:</div>
+                <blockquote class="reflection-quote" id="inspector-learned"></blockquote>
+              </div>
+              <div class="deed-meta" id="inspector-author" style="margin-top:var(--space-md);"></div>
+            </div>
+
+            <div class="btn-row" style="justify-content:space-between;border-top:1px solid var(--outline-variant);padding-top:var(--space-md);">
+              <button type="button" class="btn btn-sm btn-outline" onclick="stepLeaf(-1)">
+                <i data-lucide="arrow-left" aria-hidden="true" style="width:15px;height:15px;"></i>
+                <span>Алдыңғы</span>
+              </button>
+              <span class="deed-meta" id="inspector-counter">1 / 1</span>
+              <button type="button" class="btn btn-sm btn-outline" onclick="stepLeaf(1)">
+                <span>Келесі</span>
+                <i data-lucide="arrow-right" aria-hidden="true" style="width:15px;height:15px;"></i>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 4. Жақсылық картасы -->
+      <section id="karta" class="reveal-section" aria-labelledby="karta-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="karta-heading" class="section-title">Жақсылық картасы және статистика</h2>
+            <p class="section-lede">Сыныптар мен құндылықтар бойынша сүзгілеп, мектеп оқушыларының игі істер статистикасын талдаңыз.</p>
+          </div>
+          <span class="chip" data-status="info" id="map-filtered-chip">Көрсетілгені: 0 іс</span>
+        </div>
+
+        <div class="filter-bar" aria-label="Жақсылық картасы сүзгілері">
+          <div class="field-group">
+            <label class="field-label" for="filter-grade">Сынып бойынша</label>
+            <select id="filter-grade" class="select-control" onchange="renderMapAndCharts()">
+              <option value="all">Барлық сыныптар (1–11)</option>
+              <option value="primary">Бастауыш (1–4 сынып)</option>
+              <option value="middle">Негізгі буын (5–9 сынып)</option>
+              <option value="high">Жоғары буын (10–11 сынып)</option>
+              <option value="1">1-сынып</option>
+              <option value="2">2-сынып</option>
+              <option value="3">3-сынып</option>
+              <option value="4">4-сынып</option>
+              <option value="5">5-сынып</option>
+              <option value="6">6-сынып</option>
+              <option value="7">7-сынып</option>
+              <option value="8">8-сынып</option>
+              <option value="9">9-сынып</option>
+              <option value="10">10-сынып</option>
+              <option value="11">11-сынып</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="filter-value">Құндылық бойынша</label>
+            <select id="filter-value" class="select-control" onchange="renderMapAndCharts()">
+              <option value="all">Барлық 6 құндылық</option>
+              <option value="patriotism">1. Тәуелсіздік және отаншылдық</option>
+              <option value="unity">2. Бірлік және ынтымақ</option>
+              <option value="justice">3. Әділдік және жауапкершілік</option>
+              <option value="law">4. Заң және тәртіп</option>
+              <option value="diligence">5. Еңбекқорлық және кәсіби біліктілік</option>
+              <option value="creativity">6. Жасампаздық және жаңашылдық</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="filter-status">Мәртебесі</label>
+            <select id="filter-status" class="select-control" onchange="renderMapAndCharts()">
+              <option value="all">Барлығы (мақұлданған + күтуде)</option>
+              <option value="approved">Тек мақұлданғандар</option>
+              <option value="pending">Тек тексерістегілер</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="filter-search">Іздеу</label>
+            <input type="search" id="filter-search" class="input-control" placeholder="Іс түрі немесе сөз…" oninput="renderMapAndCharts()">
+          </div>
+
+          <button type="button" class="btn btn-outline" onclick="resetMapFilters()">Сүзгіні тазарту</button>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3 class="chart-title">Құндылықтар бойынша жақсы істер үлесі</h3>
+            <div class="chart-box">
+              <canvas id="values-chart" aria-label="6 құндылық бойынша диаграмма"></canvas>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3 class="chart-title">1–11 сыныптар бойынша белсенділік картасы</h3>
+            <div class="chart-box">
+              <canvas id="grades-chart" aria-label="Сыныптар бойынша белсенділік диаграммасы"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div id="map-cards-container" class="deed-cards-grid"></div>
+      </section>
+
+      <!-- 5. Адал азамат бағдарламасының 6 құндылығы -->
+      <section id="qundylyqtar" class="band-wash reveal-section" aria-labelledby="values-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="values-heading" class="section-title">«Адал азамат» бағдарламасының 6 құндылығы</h2>
+            <p class="section-lede">Мемлекет басшысы Қасым-Жомарт Тоқаев Ұлттық құрылтайда айқындаған және ҚР Оқу-ағарту министрлігінің «Адал азамат» біртұтас тәрбие бағдарламасына негіз болған алты іргелі құндылық.</p>
+          </div>
+          <span class="chip">Танымдық • Практикалық • Эмоционалды</span>
+        </div>
+
+        <div id="values-grid-container" class="values-grid"></div>
+      </section>
+
+      <!-- 6. Мұғалім кабинеті -->
+      <section id="mugalim" class="band-emerald reveal-section" aria-labelledby="mugalim-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="mugalim-heading" class="section-title">Мұғалім кабинеті</h2>
+            <p class="section-lede">Оқушылардың жіберген жақсы істерін ноутбук экранынан бақылап, мақұлдау/қабылдамау, жаңа миссиялар қосу және есепті экспорттау басқару панелі.</p>
+          </div>
+          <span class="chip" id="teacher-auth-status-chip" data-status="pending">Авторизация қажет</span>
+        </div>
+
+        <!-- Logged Out View -->
+        <div id="teacher-login-view" class="teacher-auth-box">
+          <div class="form-card">
+            <h3 style="font-family:var(--font-headline);font-weight:800;margin:0 0 var(--space-md) 0;">Мұғалім ретінде кіру</h3>
+            <form id="teacher-login-form" class="form-grid" onsubmit="handleTeacherLogin(event)" novalidate>
+              <div class="field-group">
+                <label class="field-label" for="teacher-user">Логин</label>
+                <input type="text" id="teacher-user" class="input-control" required placeholder="mugalim" autocomplete="username">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="teacher-pass">Құпия сөз</label>
+                <input type="password" id="teacher-pass" class="input-control" required placeholder="••••••" autocomplete="current-password">
+              </div>
+              <div id="teacher-login-error" class="inline-feedback is-error" role="alert"></div>
+              <div class="btn-row">
+                <button type="submit" class="btn btn-emerald">
+                  <i data-lucide="log-in" aria-hidden="true" style="width:17px;height:17px;"></i>
+                  <span>Кабинетке кіру</span>
+                </button>
+                <button type="button" class="btn btn-outline" onclick="demoLoginTeacher()">
+                  <i data-lucide="key-round" aria-hidden="true" style="width:17px;height:17px;"></i>
+                  <span>Демо кіру</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="status-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:var(--space-sm);">
+              <span class="chip" data-status="info">Демонстрациялық рұқсат</span>
+              <span class="chip" data-status="pending" id="login-pending-badge">0 жаңа жазба күтуде</span>
+            </div>
+            <h3 style="font-family:var(--font-headline);font-weight:700;margin:var(--space-xs) 0;">Мұғалім ноутбугіндегі бақылау</h3>
+            <p style="margin:0 0 var(--space-md) 0;color:var(--on-surface-variant);">
+              Оқушы форманы толтырған сәтте мәлімет осында сақталады. Кабинетті тексеру үшін төмендегі деректерді немесе «Демо кіру» батырмасын қолданыңыз:
+            </p>
+            <div style="background:var(--surface-container-low);border-radius:var(--rounded);padding:var(--space-md);font-family:var(--font-mono);font-size:0.88rem;">
+              <div><strong>Логин:</strong> mugalim</div>
+              <div><strong>Құпия сөз:</strong> adal2026</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Logged In Dashboard View -->
+        <div id="teacher-dashboard-view" class="teacher-dashboard" style="display:none;">
+          <div class="teacher-topbar">
+            <div>
+              <div style="font-family:var(--font-headline);font-weight:800;font-size:1.1rem;">Қош келдіңіз, Педагог-модератор!</div>
+              <div class="deed-meta" id="teacher-summary-line">Жүйеде 0 жазба бақылануда</div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm btn-outline-emerald" onclick="exportDeedsCsv()">
+                <i data-lucide="download" aria-hidden="true" style="width:15px;height:15px;"></i>
+                <span>CSV есеп жүктеу</span>
+              </button>
+              <button type="button" class="btn btn-sm btn-outline" id="reset-demo-btn" onclick="resetDemoState(this)">
+                <i data-lucide="rotate-ccw" aria-hidden="true" style="width:15px;height:15px;"></i>
+                <span>Бастапқы деректер</span>
+              </button>
+              <button type="button" class="btn btn-sm btn-danger-outline" onclick="logoutTeacher()">
+                <i data-lucide="log-out" aria-hidden="true" style="width:15px;height:15px;"></i>
+                <span>Шығу</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));">
+            <div class="status-card" data-status="warning">
+              <div class="kpi-label">Тексеру кезегі</div>
+              <div class="kpi-value" id="t-stat-pending">0</div>
+            </div>
+            <div class="status-card" data-status="emerald">
+              <div class="kpi-label">Мақұлдау үлесі</div>
+              <div class="kpi-value" id="t-stat-rate">0%</div>
+            </div>
+            <div class="status-card">
+              <div class="kpi-label">Көшбасшы сынып</div>
+              <div class="kpi-value" id="t-stat-topgrade" style="font-size:1.45rem;">—</div>
+            </div>
+            <div class="status-card" data-status="green">
+              <div class="kpi-label">Басым құндылық</div>
+              <div class="kpi-value" id="t-stat-topvalue" style="font-size:1.05rem;line-height:1.3;">—</div>
+            </div>
+          </div>
+
+          <div class="teacher-panels">
+            <!-- Left: Moderation Queue -->
+            <div class="form-card">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-sm);margin-bottom:var(--space-md);">
+                <h3 style="font-family:var(--font-headline);font-weight:800;margin:0;">Оқушылар жазбаларын басқару</h3>
+                <button type="button" class="btn btn-sm btn-emerald" id="approve-all-btn" onclick="approveAllPending()">
+                  <i data-lucide="check-check" aria-hidden="true" style="width:15px;height:15px;"></i>
+                  <span>Барлық күтудегіні мақұлдау</span>
+                </button>
+              </div>
+
+              <div class="mod-tabs" role="tablist" aria-label="Жазба мәртебесі сүзгісі">
+                <button type="button" class="mod-tab is-active" data-mod-tab="pending" onclick="setModTab('pending', this)">Күтуде (<span id="tab-count-pending">0</span>)</button>
+                <button type="button" class="mod-tab" data-mod-tab="approved" onclick="setModTab('approved', this)">Мақұлданған (<span id="tab-count-approved">0</span>)</button>
+                <button type="button" class="mod-tab" data-mod-tab="rejected" onclick="setModTab('rejected', this)">Қабылданбаған (<span id="tab-count-rejected">0</span>)</button>
+                <button type="button" class="mod-tab" data-mod-tab="all" onclick="setModTab('all', this)">Барлығы (<span id="tab-count-all">0</span>)</button>
+              </div>
+
+              <div id="teacher-mod-list" class="mod-list"></div>
+            </div>
+
+            <!-- Right: Add Mission -->
+            <div class="form-card">
+              <h3 style="font-family:var(--font-headline);font-weight:800;margin:0 0 var(--space-md) 0;">Жаңа миссия қосу</h3>
+              <form id="mission-form" class="form-grid" onsubmit="handleMissionAdd(event)" novalidate>
+                <div class="field-group">
+                  <label class="field-label" for="new-mission-title">Миссия тақырыбы</label>
+                  <input type="text" id="new-mission-title" class="input-control" maxlength="90" required placeholder="Мысалы: Кітапханаға 1 кітап сыйлау күні">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="new-mission-value">Байланысты құндылық</label>
+                  <select id="new-mission-value" class="select-control" required>
+                    <option value="patriotism">1. Тәуелсіздік және отаншылдық</option>
+                    <option value="unity">2. Бірлік және ынтымақ</option>
+                    <option value="justice">3. Әділдік және жауапкершілік</option>
+                    <option value="law">4. Заң және тәртіп</option>
+                    <option value="diligence">5. Еңбекқорлық және кәсіби біліктілік</option>
+                    <option value="creativity">6. Жасампаздық және жаңашылдық</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="new-mission-desc">Миссия сипаттамасы</label>
+                  <textarea id="new-mission-desc" class="textarea-control" maxlength="240" required placeholder="Оқушылар бүгін қандай нақты ізгі іс жасауы тиіс?"></textarea>
+                </div>
+                <div id="mission-form-feedback" class="inline-feedback" role="status" aria-live="polite"></div>
+                <button type="submit" class="btn btn-primary">
+                  <i data-lucide="plus-circle" aria-hidden="true" style="width:17px;height:17px;"></i>
+                  <span>Миссияны қосу және белсенді ету</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. QR-код арқылы қосылу бөлімі -->
+      <section id="qrcode" class="band-wash reveal-section" aria-labelledby="qr-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="qr-heading" class="section-title">QR-код арқылы қосылу (Демонстрация)</h2>
+            <p class="section-lede">Мұғалім сабақта немесе тәрбие сағатында экранға шығарып көрсететін QR-код. Оқушылар смартфон арқылы жылдам қосылып, жақсы ісін тіркей алады.</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline" id="projector-toggle-btn" onclick="toggleProjectorMode()">
+            <i data-lucide="presentation" aria-hidden="true" style="width:16px;height:16px;"></i>
+            <span>Проектор режимі</span>
+          </button>
+        </div>
+
+        <div id="qr-grid-wrap" class="qr-grid">
+          <div class="qr-poster">
+            <span class="chip">
+              <i data-lucide="scan-line" aria-hidden="true" style="width:14px;height:14px;"></i>
+              <span>«ІЗГІ ІЗ» — Жылдам қосылу</span>
+            </span>
+            <div class="qr-svg-frame" id="qr-svg-container" aria-label="Мектеп порталына қосылу QR-коды"></div>
+            <div>
+              <div style="font-family:var(--font-headline);font-weight:800;font-size:1.1rem;color:var(--on-surface);">Жақсылық жаса — із қалдыр!</div>
+              <div class="deed-meta" id="qr-url-preview" style="word-break:break-all;margin-top:4px;"></div>
+            </div>
+          </div>
+
+          <div class="form-card" id="qr-controls-panel">
+            <h3 style="font-family:var(--font-headline);font-weight:800;margin:0 0 var(--space-md) 0;">Демонстрация баптаулары</h3>
+            <div class="form-grid">
+              <div class="field-group">
+                <label class="field-label" for="qr-url-input">Портал сілтемесі (QR-код мәтіні)</label>
+                <input type="text" id="qr-url-input" class="input-control" maxlength="100" value="https://example.com/izgi-iz" oninput="renderQrCode()">
+                <span class="field-hint">Мұғалім өз мектеп сілтемесін немесе сынып кодын енгізе алады.</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="qr-grade-tag">Сынып бойынша арнайы белгі</label>
+                <select id="qr-grade-tag" class="select-control" onchange="updateQrGradeParam()">
+                  <option value="">Жалпы мектептік сілтеме</option>
+                  <option value="5A">5 «А» сыныбы</option>
+                  <option value="6A">6 «А» сыныбы</option>
+                  <option value="7A">7 «А» сыныбы</option>
+                  <option value="8B">8 «Б» сыныбы</option>
+                  <option value="9A">9 «А» сыныбы</option>
+                  <option value="10A">10 «А» сыныбы</option>
+                </select>
+              </div>
+
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" onclick="copyQrLink()">
+                  <i data-lucide="copy" aria-hidden="true" style="width:16px;height:16px;"></i>
+                  <span>Сілтемені көшіру</span>
+                </button>
+                <button type="button" class="btn btn-outline-emerald" onclick="downloadQrSvg()">
+                  <i data-lucide="file-down" aria-hidden="true" style="width:16px;height:16px;"></i>
+                  <span>QR SVG жүктеу</span>
+                </button>
+              </div>
+              <div id="qr-copy-feedback" class="inline-feedback is-success" role="status" aria-live="polite"></div>
+
+              <div>
+                <div class="field-label" style="margin-bottom:var(--space-xs);">Оқушыларға арналған нұсқаулық:</div>
+                <ol class="qr-steps">
+                  <li class="qr-step"><span class="qr-step-num">1</span><span>Телефон камерасын ашып, QR-кодқа бағыттаңыз</span></li>
+                  <li class="qr-step"><span class="qr-step-num">2</span><span>Сыныбыңызды, іс түрі мен «Адал азамат» құндылығын таңдаңыз</span></li>
+                  <li class="qr-step"><span class="qr-step-num">3</span><span>Ісіңізді сипаттап, одан не үйренгеніңізді жазыңыз</span></li>
+                  <li class="qr-step"><span class="qr-step-num">4</span><span>Ағаштағы жаңа жапырақты және мұғалім мақұлдауын көріңіз</span></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div style="font-weight:700;color:var(--on-surface);">ІЗГІ ІЗ — Жақсылық картасы • Мектептік тәрбие және құндылықтар порталы</div>
+        <div>
+          Дереккөздер: ҚР Оқу-ағарту министрлігінің «Адал азамат» біртұтас тәрбие бағдарламасы (2024), Ы. Алтынсарин атындағы Ұлттық білім академиясының әдістемелік ұсынымдары, ҚР Премьер-министрінің ресми ақпараттық ресурсы (primeminister.kz), bilim.expert, semeytany.kz.
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ========================
+       1. Core Reference Data
+    ======================== */
+    const ADAL_VALUES = [
+      {
+        id: `patriotism`,
+        num: `01`,
+        name: `Тәуелсіздік және отаншылдық`,
+        short: `Отаншылдық`,
+        colorVar: `--data-1`,
+        summary: `Ел тарихын, мемлекеттік рәміздерді, ұлттық мәдениет пен туған жер табиғатын қадірлеу, туған өлке игілігіне үлес қосу.`,
+        projects: `«Таза Қазақстан» акциясы, «Республикам – мақтанышым!» челленджі, тарихи-өлкетану жобалары.`,
+        components: `Танымдық: ел жетістігі мен тарихын білу. Практикалық: мектеп пен қоршаған ортаны абаттандыру. Эмоционалды: туған елге мақтаныш пен сүйіспеншілік.`
+      },
+      {
+        id: `unity`,
+        num: `02`,
+        name: `Бірлік және ынтымақ`,
+        short: `Бірлік`,
+        colorVar: `--data-2`,
+        summary: `Өзара сыйластық, достық, этносаралық келісім мен командалық қолдау көрсету, мұқтаж жанға қол ұшын беру.`,
+        projects: `«Қамқор» волонтерлік жобасы, «Алғыс айту күні», «Асар» дәстүрі, сыныптық өзара көмек топтары.`,
+        components: `Танымдық: ұжымдық келісімнің маңызын түсіну. Практикалық: сыныптасына оқуда немесе тұрмыста көмектесу. Эмоционалды: жанашырлық пен эмпатия.`
+      },
+      {
+        id: `justice`,
+        num: `03`,
+        name: `Әділдік және жауапкершілік`,
+        short: `Әділдік`,
+        colorVar: `--data-3`,
+        summary: `Адалдық, сөз бен істің бірлігі, әр әрекеттің қоғам мен табиғатқа әсерін сезіну, әділетті шешім қабылдау.`,
+        projects: `«Адал ниет» бастамасы, академиялық адалдық ережелері, табиғи ресурстарды үнемдеу акциялары.`,
+        components: `Танымдық: адалдық пен жауапкершілік өлшемдерін ұғыну. Практикалық: өз қателігін мойындау, табылған затты қайтару. Эмоционалды: ар-ождан тазалығы.`
+      },
+      {
+        id: `law`,
+        num: `04`,
+        name: `Заң және тәртіп`,
+        short: `Заң мен тәртіп`,
+        colorVar: `--data-4`,
+        summary: `Мектеп жарғысы мен қоғамдық тәртіпті сақтау, құқықтық мәдениет қалыптастыру, буллинг пен вандализмге төзбеушілік.`,
+        projects: `Құқықтық сауаттылық сағаттары, жол жүру ережесін насихаттау, «Таза мектеп — тәртіпті орта» бақылауы.`,
+        components: `Танымдық: құқық пен міндеттің теңдігін түсіну. Практикалық: ережелерді бұзбау, кішіге қамқор болу. Эмоционалды: тәртіпке деген ішкі құрмет.`
+      },
+      {
+        id: `diligence`,
+        num: `05`,
+        name: `Еңбекқорлық және кәсіби біліктілік`,
+        short: `Еңбекқорлық`,
+        colorVar: `--data-5`,
+        summary: `Адал еңбекті бағалау, тапсырманы сапалы әрі тиянақты орындау, мамандықтарды құрметтеу және шеберлікке ұмтылу.`,
+        projects: `«Еңбегі адал – жас өрен» жобасы, кәсіби шеберлермен кездесулер, мектеп шеберханалары мен сенбіліктер.`,
+        components: `Танымдық: еңбек арқылы жетістікке жету заңдылығын білу. Практикалық: мектеп мүлкін жөндеу, тазалыққа атсалысу. Эмоционалды: еңбек нәтижесінен қуаныш алу.`
+      },
+      {
+        id: `creativity`,
+        num: `06`,
+        name: `Жасампаздық және жаңашылдық`,
+        short: `Жасампаздық`,
+        colorVar: `--data-6`,
+        summary: `Шығармашылық ойлау, ғылыми-цифрлық ізденіс, оқу мен мектеп өмірін жақсартатын тың шешімдер мен өнер туындыларын жасау.`,
+        projects: `«Smart Bala», «Шабыт», «Ұшқыр ой алаңы» дебат клубы, «Балалар кітапханасы» бастамалары.`,
+        components: `Танымдық: жаңа идея мен деректі сыни талдау. Практикалық: пайдалы цифрлық өнім немесе көркем жоба жасау. Эмоционалды: шабыт пен жаңалыққа құштарлық.`
+      }
+    ];
+
+    const DEFAULT_MISSIONS = [
+      {
+        id: `m-1`,
+        title: `«Таза Қазақстан»: мектеп ауласы мен сынып өсімдіктеріне қамқорлық`,
+        desc: `Сынып бөлмесіндегі гүлдерді суарып, мектеп ауласын таза ұстауға немесе қалдықтарды сұрыптауға үлес қос.`,
+        valueId: `patriotism`,
+        date: `26.11.2026`,
+        active: true
+      },
+      {
+        id: `m-2`,
+        title: `«Қамқор»: сыныптасыңа немесе төменгі сынып оқушысына көмек көрсет`,
+        desc: `Қиын тапсырманы түсіндіріп, ауыр сөмкесін көтерісуге немесе жаңа оқушыны ортаға қосуға көмектес.`,
+        valueId: `unity`,
+        date: `25.11.2026`,
+        active: false
+      },
+      {
+        id: `m-3`,
+        title: `«Еңбегі адал – жас өрен»: кітапхана мен оқу мүлкіне ұқыптылық`,
+        desc: `Жыртылған кітап беттерін желімдеп, парта мен спорт құралдарын тәртіппен жинауға атсалыс.`,
+        valueId: `diligence`,
+        date: `24.11.2026`,
+        active: false
+      }
+    ];
+
+    const DEFAULT_DEEDS = [
+      {
+        id: `d-101`,
+        grade: 7,
+        section: `А`,
+        studentName: `Айсұлу М.`,
+        type: `Табиғатқа қамқорлық («Таза Қазақстан»)`,
+        valueId: `patriotism`,
+        desc: `Сыныптастарыммен бірге мектеп ауласындағы 12 жас көшеттің түбін қопсытып, пластик қалдықтарды бөлек жинадық.`,
+        learned: `Қоршаған ортаға қамқорлық — туған жерге деген сүйіспеншіліктің нақты көрінісі екенін түсіндім.`,
+        isMission: true,
+        missionId: `m-1`,
+        status: `approved`,
+        createdAt: `26.11.2026, 09:40`
+      },
+      {
+        id: `d-102`,
+        grade: 5,
+        section: `Ә`,
+        studentName: `Нұрислам Қ.`,
+        type: `Достарға және кішілерге көмек («Қамқор»)`,
+        valueId: `unity`,
+        desc: `1-сынып оқушысына асханада орын тауып беріп, жоғалтып алған кілтін тауып беруге көмектестім.`,
+        learned: `Кішкентай істің өзі өзгенің көңілін көтеріп, мектепте достық ахуал қалыптастырады.`,
+        isMission: false,
+        missionId: ``,
+        status: `approved`,
+        createdAt: `25.11.2026, 13:15`
+      },
+      {
+        id: `d-103`,
+        grade: 9,
+        section: `Б`,
+        studentName: `Мадина Т.`,
+        type: `Адалдық және жауапкершілік үлгісі`,
+        valueId: `justice`,
+        desc: `Дәлізде табылған смарт-сағатты кезекші мұғалімге тапсырып, иесіне қайтаруға себепші болдым.`,
+        learned: `Біреудің затына қол сұқпау және адал болу адамның ең басты абыройы екен.`,
+        isMission: false,
+        missionId: ``,
+        status: `approved`,
+        createdAt: `25.11.2026, 11:20`
+      },
+      {
+        id: `d-104`,
+        grade: 8,
+        section: `А`,
+        studentName: `Ерсұлтан Б.`,
+        type: `Құқықтық тәртіп және қауіпсіздік`,
+        valueId: `law`,
+        desc: `Бастауыш сынып оқушыларына мектеп алдындағы жаяу жүргінші жолынан дұрыс өту ережесін түсіндірдім.`,
+        learned: `Заң мен тәртіпті сақтау — бәріміздің ортақ қауіпсіздігіміздің кепілі.`,
+        isMission: false,
+        missionId: ``,
+        status: `approved`,
+        createdAt: `24.11.2026, 15:05`
+      },
+      {
+        id: `d-105`,
+        grade: 10,
+        section: `А`,
+        studentName: `Данияр О.`,
+        type: `Адал еңбек («Еңбегі адал – жас өрен»)`,
+        valueId: `diligence`,
+        desc: `Мектеп кітапханасында 35 тозығы жеткен оқулықты қайта түптеп, сөрелерді ретке келтірдім.`,
+        learned: `Қарапайым еңбекке құрметпен қарап, істі соңына дейін тиянақты орындауды үйрендім.`,
+        isMission: true,
+        missionId: `m-3`,
+        status: `approved`,
+        createdAt: `24.11.2026, 16:30`
+      },
+      {
+        id: `d-106`,
+        grade: 11,
+        section: `А`,
+        studentName: `Аружан Ж.`,
+        type: `Цифрлық және жаңашыл бастама («Smart Bala»)`,
+        valueId: `creativity`,
+        desc: `7-сынып оқушыларына арналған математикалық есептерді түсінуге көмектесетін интерактивті карточкалар жасадым.`,
+        learned: `Өз білімің мен шығармашылығыңды өзгелерге пайдалы етіп бөлісу үлкен шабыт береді.`,
+        isMission: false,
+        missionId: ``,
+        status: `approved`,
+        createdAt: `23.11.2026, 14:10`
+      },
+      {
+        id: `d-107`,
+        grade: 3,
+        section: `А`,
+        studentName: `Іңкәр С.`,
+        type: `Экологиялық қамқорлық («Таза Қазақстан»)`,
+        valueId: `patriotism`,
+        desc: `Сынып терезесіндегі барлық бөлме гүлдерін суарып, қураған жапырақтардан тазаладым.`,
+        learned: `Тірі табиғатқа күнделікті кішкентай қамқорлық жасау керек екенін білдім.`,
+        isMission: true,
+        missionId: `m-1`,
+        status: `approved`,
+        createdAt: `26.11.2026, 08:50`
+      },
+      {
+        id: `d-108`,
+        grade: 6,
+        section: `Б`,
+        studentName: `Санжар Е.`,
+        type: `Сыныптасқа оқуда көмек («Қамқор»)`,
+        valueId: `unity`,
+        desc: `Ауырып қалған досыма өткен сабақтардың конспектісін апарып, үй тапсырмасын бірге талдадық.`,
+        learned: `Достық пен өзара көмек қиын кезде білінетінін және бірлік беретінін ұқтым.`,
+        isMission: true,
+        missionId: `m-2`,
+        status: `approved`,
+        createdAt: `25.11.2026, 17:00`
+      },
+      {
+        id: `d-109`,
+        grade: 7,
+        section: `Б`,
+        studentName: `Кәусар Р.`,
+        type: `Қоршаған ортаны үнемдеу`,
+        valueId: `justice`,
+        desc: `Үзіліс кезінде бос кабинеттердің шамын сөндіріп, су шүмегінің дұрыс жабылуын қадағаладым.`,
+        learned: `Ресурстарды үнемдеу — болашақ ұрпақ алдындағы жауапкершілік екен.`,
+        isMission: true,
+        missionId: `m-1`,
+        status: `pending`,
+        createdAt: `26.11.2026, 10:15`
+      },
+      {
+        id: `d-110`,
+        grade: 4,
+        section: `А`,
+        studentName: `Әбілмансұр Д.`,
+        type: `Мектеп тәртібіне үлес`,
+        valueId: `law`,
+        desc: `Үзілісте жүгірмей, кіші сыныптарға баспалдақтан қауіпсіз түсуге жөн сілтедім.`,
+        learned: `Тәртіпті өзімнен бастасам, өзгелер де үлгі алатынын көрдім.`,
+        isMission: false,
+        missionId: ``,
+        status: `pending`,
+        createdAt: `26.11.2026, 10:42`
+      },
+      {
+        id: `d-111`,
+        grade: 8,
+        section: `Г`,
+        studentName: `Томирис Н.`,
+        type: `Мәдени-шығармашылық бастама («Шабыт»)`,
+        valueId: `creativity`,
+        desc: `Абай өлеңдері бойынша сынып қабырға газетіне сурет салып, QR-викторина дайындадым.`,
+        learned: `Ұлттық мұраны заманауи форматта насихаттау өте қызықты әрі пайдалы екен.`,
+        isMission: false,
+        missionId: ``,
+        status: `pending`,
+        createdAt: `26.11.2026, 11:05`
+      }
+    ];
+
+    /* 42 curated organic leaf slots across the tree canopy */
+    const TREE_LEAF_SLOTS = [
+      { x: 380, y: 82, rot: -8 },  { x: 342, y: 102, rot: -32 }, { x: 418, y: 102, rot: 28 },
+      { x: 292, y: 112, rot: -45 }, { x: 468, y: 110, rot: 42 },  { x: 215, y: 132, rot: -52 },
+      { x: 548, y: 130, rot: 48 },  { x: 382, y: 128, rot: 10 },  { x: 325, y: 145, rot: -22 },
+      { x: 438, y: 145, rot: 22 },  { x: 256, y: 162, rot: -36 }, { x: 504, y: 162, rot: 36 },
+      { x: 175, y: 185, rot: -58 }, { x: 585, y: 184, rot: 56 },  { x: 360, y: 178, rot: -15 },
+      { x: 405, y: 178, rot: 15 },  { x: 205, y: 204, rot: -48 }, { x: 556, y: 202, rot: 46 },
+      { x: 292, y: 204, rot: -28 }, { x: 466, y: 202, rot: 28 },  { x: 148, y: 232, rot: -65 },
+      { x: 612, y: 226, rot: 62 },  { x: 248, y: 236, rot: -40 }, { x: 512, y: 232, rot: 40 },
+      { x: 334, y: 234, rot: -18 }, { x: 428, y: 232, rot: 18 },  { x: 188, y: 266, rot: -55 },
+      { x: 570, y: 262, rot: 52 },  { x: 280, y: 268, rot: -30 }, { x: 482, y: 266, rot: 30 },
+      { x: 142, y: 292, rot: -70 }, { x: 618, y: 288, rot: 68 },  { x: 226, y: 298, rot: -42 },
+      { x: 534, y: 295, rot: 42 },  { x: 324, y: 282, rot: -12 }, { x: 440, y: 282, rot: 14 },
+      { x: 378, y: 212, rot: 4 },   { x: 256, y: 122, rot: -40 }, { x: 506, y: 120, rot: 38 },
+      { x: 302, y: 176, rot: -24 }, { x: 458, y: 174, rot: 24 },  { x: 380, y: 152, rot: -6 }
+    ];
+
+    /* ========================
+       2. Application State
+    ======================== */
+    let appState = {
+      deeds: [],
+      missions: [],
+      teacherLoggedIn: false
+    };
+
+    let uiState = {
+      treeFilter: `all`,
+      selectedLeafId: null,
+      lastAddedId: null,
+      modTab: `pending`,
+      projectorMode: false
+    };
+
+    let valuesChartInstance = null;
+    let gradesChartInstance = null;
+
+    function cloneDefaults() {
+      return {
+        deeds: JSON.parse(JSON.stringify(DEFAULT_DEEDS)),
+        missions: JSON.parse(JSON.stringify(DEFAULT_MISSIONS)),
+        teacherLoggedIn: false
+      };
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence error gracefully in standalone mode
+      }
+    }
+
+    async function loadInitialState() {
+      let restored = null;
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          restored = await window.notebookAppApi.getAppState();
+        }
+      } catch (e) {
+        restored = null;
+      }
+
+      if (restored && Array.isArray(restored.deeds) && Array.isArray(restored.missions) && restored.missions.length > 0) {
+        appState = {
+          deeds: restored.deeds,
+          missions: restored.missions,
+          teacherLoggedIn: Boolean(restored.teacherLoggedIn)
+        };
+      } else {
+        appState = cloneDefaults();
+        await persistState();
+      }
+    }
+
+    /* ========================
+       3. Helpers
+    ======================== */
+    function getValueMeta(valueId) {
+      return ADAL_VALUES.find((v) => v.id === valueId) || ADAL_VALUES[0];
+    }
+
+    function getCssColor(varName) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+      return val || `#047857`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function formatNowStamp() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, `0`);
+      const mm = String(now.getMonth() + 1).padStart(2, `0`);
+      const yyyy = now.getFullYear();
+      const hh = String(now.getHours()).padStart(2, `0`);
+      const min = String(now.getMinutes()).padStart(2, `0`);
+      return `${dd}.${mm}.${yyyy}, ${hh}:${min}`;
+    }
+
+    function showFeedback(elId, type, text) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.className = `inline-feedback is-visible ${type === `error` ? `is-error` : `is-success`}`;
+      el.textContent = text;
+    }
+
+    function hideFeedback(elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.className = `inline-feedback`;
+      el.textContent = ``;
+    }
+
+    function getActiveMission() {
+      return appState.missions.find((m) => m.active) || appState.missions[0];
+    }
+
+    /* ========================
+       4. Render KPIs & Header
+    ======================== */
+    function renderKpis() {
+      const approved = appState.deeds.filter((d) => d.status === `approved`);
+      const pending = appState.deeds.filter((d) => d.status === `pending`);
+      const activeTree = appState.deeds.filter((d) => d.status !== `rejected`);
+      const uniqueGrades = new Set(activeTree.map((d) => d.grade));
+
+      const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(val);
+      };
+      setTxt(`kpi-approved`, approved.length);
+      setTxt(`kpi-leaves`, activeTree.length);
+      setTxt(`kpi-grades`, uniqueGrades.size);
+      setTxt(`kpi-pending`, pending.length);
+
+      const navTeacher = document.getElementById(`nav-teacher-badge`);
+      if (navTeacher) {
+        const span = navTeacher.querySelector(`span`);
+        if (span) {
+          span.textContent = pending.length > 0
+            ? `Мұғалім кабинеті (${pending.length})`
+            : `Мұғалім кабинеті`;
+        }
+      }
+      const loginPending = document.getElementById(`login-pending-badge`);
+      if (loginPending) {
+        loginPending.textContent = `${pending.length} жаңа жазба күтуде`;
+      }
+    }
+
+    /* ========================
+       5. Render Missions & Form
+    ======================== */
+    function renderMissions() {
+      const active = getActiveMission();
+      if (!active) return;
+
+      const meta = getValueMeta(active.valueId);
+      const missionCount = appState.deeds.filter((d) => d.isMission && d.status !== `rejected`).length;
+
+      const titleEl = document.getElementById(`active-mission-title`);
+      const descEl = document.getElementById(`active-mission-desc`);
+      const dateEl = document.getElementById(`active-mission-date`);
+      const valChip = document.getElementById(`active-mission-value-chip`);
+      const countChip = document.getElementById(`active-mission-count-chip`);
+
+      if (titleEl) titleEl.textContent = active.title;
+      if (descEl) descEl.textContent = active.desc;
+      if (dateEl) dateEl.textContent = active.date;
+      if (valChip) valChip.textContent = `${meta.num}. ${meta.name}`;
+      if (countChip) countChip.textContent = `Миссия бойынша: ${missionCount} іс`;
+
+      const listEl = document.getElementById(`mission-quick-list`);
+      if (!listEl) return;
+      listEl.innerHTML = appState.missions.map((m) => {
+        const mMeta = getValueMeta(m.valueId);
+        return `
+          <button type="button" class="mission-mini ${m.active ? `is-active` : ``}" onclick="setActiveMission('${escapeHtml(m.id)}')">
+            <div>
+              <div style="font-weight:700;font-size:0.88rem;color:var(--on-surface);">${escapeHtml(m.title)}</div>
+              <div class="deed-meta">${escapeHtml(mMeta.short)} • ${escapeHtml(m.date)}</div>
+            </div>
+            <span class="chip" data-status="${m.active ? `ok` : `info`}">${m.active ? `Белсенді` : `Таңдау`}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    async function setActiveMission(missionId) {
+      appState.missions = appState.missions.map((m) => ({
+        ...m,
+        active: m.id === missionId
+      }));
+      await persistState();
+      renderMissions();
+      if (appState.teacherLoggedIn) renderTeacherDashboard();
+    }
+
+    function applyMissionToForm() {
+      const active = getActiveMission();
+      if (!active) return;
+      const typeEl = document.getElementById(`deed-type`);
+      const valEl = document.getElementById(`deed-value`);
+      const checkEl = document.getElementById(`deed-is-mission`);
+      if (typeEl) typeEl.value = active.title;
+      if (valEl) valEl.value = active.valueId;
+      if (checkEl) checkEl.checked = true;
+      showFeedback(`deed-form-feedback`, `success`, `Бүгінгі миссия деректері формаға енгізілді. Енді сыныбыңыз бен сипаттамаңызды жазыңыз.`);
+    }
+
+    function pickDeedType(text) {
+      const el = document.getElementById(`deed-type`);
+      if (el) {
+        el.value = text;
+        el.focus();
+      }
+    }
+
+    function clearDeedForm() {
+      const form = document.getElementById(`deed-form`);
+      if (form) form.reset();
+      hideFeedback(`deed-form-feedback`);
+    }
+
+    async function handleDeedSubmit(event) {
+      event.preventDefault();
+      hideFeedback(`deed-form-feedback`);
+
+      const gradeEl = document.getElementById(`student-grade`);
+      const sectionEl = document.getElementById(`student-section`);
+      const nameEl = document.getElementById(`student-name`);
+      const typeEl = document.getElementById(`deed-type`);
+      const valEl = document.getElementById(`deed-value`);
+      const descEl = document.getElementById(`deed-desc`);
+      const learnedEl = document.getElementById(`deed-learned`);
+      const missionCheckEl = document.getElementById(`deed-is-mission`);
+
+      if (!gradeEl || !typeEl || !valEl || !descEl || !learnedEl) return;
+
+      const grade = parseInt(gradeEl.value, 10);
+      const section = sectionEl ? sectionEl.value : `А`;
+      const studentName = nameEl && nameEl.value.trim() ? nameEl.value.trim() : `Оқушы`;
+      const type = typeEl.value.trim();
+      const valueId = valEl.value;
+      const desc = descEl.value.trim();
+      const learned = learnedEl.value.trim();
+      const isMission = Boolean(missionCheckEl && missionCheckEl.checked);
+
+      if (!grade || grade < 1 || grade > 11) {
+        showFeedback(`deed-form-feedback`, `error`, `1-қадам: Оқушының сыныбын (1–11) таңдаңыз.`);
+        gradeEl.focus();
+        return;
+      }
+      if (type.length < 3) {
+        showFeedback(`deed-form-feedback`, `error`, `2-қадам: Жасаған жақсы ісіңіздің түрін жазыңыз немесе дайын нұсқаны таңдаңыз.`);
+        typeEl.focus();
+        return;
+      }
+      if (!valueId) {
+        showFeedback(`deed-form-feedback`, `error`, `3-қадам: Қай құндылыққа сәйкес келетінін таңдаңыз.`);
+        valEl.focus();
+        return;
+      }
+      if (desc.length < 10) {
+        showFeedback(`deed-form-feedback`, `error`, `4-қадам: Жақсы істің қысқаша сипаттамасын кемінде 10 таңбамен жазыңыз.`);
+        descEl.focus();
+        return;
+      }
+      if (learned.length < 8) {
+        showFeedback(`deed-form-feedback`, `error`, `5-қадам: Осы әрекеттен не үйренгеніңізді жазыңыз.`);
+        learnedEl.focus();
+        return;
+      }
+
+      const activeMission = getActiveMission();
+      const newDeed = {
+        id: `d-${Date.now()}`,
+        grade: grade,
+        section: section,
+        studentName: studentName,
+        type: type,
+        valueId: valueId,
+        desc: desc,
+        learned: learned,
+        isMission: isMission,
+        missionId: isMission && activeMission ? activeMission.id : ``,
+        status: `pending`,
+        createdAt: formatNowStamp()
+      };
+
+      appState.deeds.unshift(newDeed);
+      uiState.lastAddedId = newDeed.id;
+      uiState.selectedLeafId = newDeed.id;
+      uiState.treeFilter = `all`;
+      document.querySelectorAll(`[data-tree-filter]`).forEach((btn) => {
+        btn.classList.toggle(`is-active`, btn.dataset.treeFilter === `all`);
+      });
+
+      await persistState();
+      const form = document.getElementById(`deed-form`);
+      if (form) form.reset();
+
+      renderAll();
+      showFeedback(
+        `deed-form-feedback`,
+        `success`,
+        `Жарайсың! Жақсы ісің «Жақсылық ағашында» жаңа жапырақ болып өсті және мұғалім кабинетіне тексеруге жіберілді.`
+      );
+    }
+
+    /* ========================
+       6. Goodness Tree SVG
+    ======================== */
+    function setTreeFilter(filter, btnEl) {
+      uiState.treeFilter = filter;
+      document.querySelectorAll(`[data-tree-filter]`).forEach((btn) => {
+        btn.classList.remove(`is-active`);
+      });
+      if (btnEl) btnEl.classList.add(`is-active`);
+      renderTree();
+    }
+
+    function getTreeDeeds() {
+      const nonRejected = appState.deeds.filter((d) => d.status !== `rejected`);
+      if (uiState.treeFilter === `approved`) return nonRejected.filter((d) => d.status === `approved`);
+      if (uiState.treeFilter === `pending`) return nonRejected.filter((d) => d.status === `pending`);
+      return nonRejected;
+    }
+
+    function getSlotPosition(idx) {
+      if (idx < TREE_LEAF_SLOTS.length) return TREE_LEAF_SLOTS[idx];
+      const extra = idx - TREE_LEAF_SLOTS.length;
+      const angle = extra * 2.39996;
+      const radius = 55 + ((extra % 6) * 28);
+      return {
+        x: Math.round(380 + Math.cos(angle) * radius * 1.45),
+        y: Math.round(200 + Math.sin(angle) * radius * 0.85),
+        rot: Math.round((extra * 37) % 90 - 45)
+      };
+    }
+
+    function renderTree() {
+      const layer = document.getElementById(`tree-leaves-layer`);
+      const countChip = document.getElementById(`tree-count-chip`);
+      if (!layer) return;
+
+      const list = getTreeDeeds();
+      if (countChip) {
+        countChip.textContent = `${list.length} жапырақ`;
+      }
+
+      if (list.length === 0) {
+        layer.innerHTML = ``;
+        renderLeafInspector(list);
+        return;
+      }
+
+      if (!uiState.selectedLeafId || !list.some((d) => d.id === uiState.selectedLeafId)) {
+        uiState.selectedLeafId = list[0].id;
+      }
+
+      const svgNS = `http://www.w3.org/2000/svg`;
+      layer.innerHTML = ``;
+
+      list.forEach((deed, idx) => {
+        const pos = getSlotPosition(idx);
+        const meta = getValueMeta(deed.valueId);
+        const color = getCssColor(meta.colorVar);
+        const isPending = deed.status === `pending`;
+        const isSelected = deed.id === uiState.selectedLeafId;
+        const isNew = deed.id === uiState.lastAddedId;
+
+        const g = document.createElementNS(svgNS, `g`);
+        g.setAttribute(`class`, `tree-leaf${isSelected ? ` is-selected` : ``}${isNew ? ` is-new` : ``}`);
+        g.setAttribute(`transform`, `translate(${pos.x}, ${pos.y}) rotate(${pos.rot})`);
+        g.setAttribute(`tabindex`, `0`);
+        g.setAttribute(`role`, `button`);
+        g.setAttribute(`aria-label`, `${deed.grade} «${deed.section}» сынып: ${deed.type}`);
+        g.addEventListener(`click`, function () {
+          selectLeaf(deed.id);
+        });
+        g.addEventListener(`keydown`, function (e) {
+          if (e.key === `Enter` || e.key === ` `) {
+            e.preventDefault();
+            selectLeaf(deed.id);
+          }
+        });
+
+        const ring = document.createElementNS(svgNS, `circle`);
+        ring.setAttribute(`class`, `leaf-ring`);
+        ring.setAttribute(`cx`, `0`);
+        ring.setAttribute(`cy`, `-12`);
+        ring.setAttribute(`r`, `21`);
+        ring.setAttribute(`fill`, `none`);
+        ring.setAttribute(`stroke`, getCssColor(`--on-surface`));
+        ring.setAttribute(`stroke-width`, `2.2`);
+        ring.setAttribute(`stroke-dasharray`, `4 3`);
+
+        const leafPath = document.createElementNS(svgNS, `path`);
+        leafPath.setAttribute(`d`, `M0 2 C-12 -4 -14 -20 0 -29 C14 -20 12 -4 0 2 Z`);
+        leafPath.setAttribute(`fill`, color);
+        leafPath.setAttribute(`fill-opacity`, isPending ? `0.58` : `0.94`);
+        leafPath.setAttribute(`stroke`, isPending ? getCssColor(`--primary`) : getCssColor(`--background`));
+        leafPath.setAttribute(`stroke-width`, isPending ? `1.8` : `1.3`);
+        if (isPending) {
+          leafPath.setAttribute(`stroke-dasharray`, `3 2`);
+        }
+
+        const vein = document.createElementNS(svgNS, `path`);
+        vein.setAttribute(`d`, `M0 0 L0 -23 M0 -10 L-5 -15 M0 -15 L5 -19`);
+        vein.setAttribute(`stroke`, getCssColor(`--background`));
+        vein.setAttribute(`stroke-opacity`, `0.75`);
+        vein.setAttribute(`stroke-width`, `1.2`);
+        vein.setAttribute(`stroke-linecap`, `round`);
+        vein.setAttribute(`fill`, `none`);
+
+        g.appendChild(ring);
+        g.appendChild(leafPath);
+        g.appendChild(vein);
+        layer.appendChild(g);
+      });
+
+      renderLeafInspector(list);
+    }
+
+    function selectLeaf(deedId) {
+      uiState.selectedLeafId = deedId;
+      uiState.lastAddedId = null;
+      renderTree();
+    }
+
+    function stepLeaf(delta) {
+      const list = getTreeDeeds();
+      if (list.length === 0) return;
+      const idx = list.findIndex((d) => d.id === uiState.selectedLeafId);
+      const nextIdx = (idx === -1 ? 0 : (idx + delta + list.length) % list.length);
+      selectLeaf(list[nextIdx].id);
+    }
+
+    function renderLeafInspector(list) {
+      const gradeEl = document.getElementById(`inspector-grade-chip`);
+      const statusEl = document.getElementById(`inspector-status-chip`);
+      const dateEl = document.getElementById(`inspector-date`);
+      const typeEl = document.getElementById(`inspector-type`);
+      const valEl = document.getElementById(`inspector-value-chip`);
+      const descEl = document.getElementById(`inspector-desc`);
+      const learnedEl = document.getElementById(`inspector-learned`);
+      const authorEl = document.getElementById(`inspector-author`);
+      const counterEl = document.getElementById(`inspector-counter`);
+
+      if (!list || list.length === 0) {
+        if (gradeEl) gradeEl.textContent = `Бос`;
+        if (statusEl) {
+          statusEl.textContent = `Жапырақ жоқ`;
+          statusEl.dataset.status = `info`;
+        }
+        if (typeEl) typeEl.textContent = `Бұл сүзгіде жапырақ табылмады`;
+        if (descEl) descEl.textContent = `Жоғарыдағы форма арқылы жаңа жақсы іс қосыңыз немесе сүзгіні ауыстырыңыз.`;
+        if (learnedEl) learnedEl.textContent = `—`;
+        if (authorEl) authorEl.textContent = ``;
+        if (counterEl) counterEl.textContent = `0 / 0`;
+        return;
+      }
+
+      const idx = Math.max(0, list.findIndex((d) => d.id === uiState.selectedLeafId));
+      const deed = list[idx];
+      const meta = getValueMeta(deed.valueId);
+
+      if (gradeEl) gradeEl.textContent = `${deed.grade} «${deed.section}» сынып`;
+      if (statusEl) {
+        statusEl.textContent = deed.status === `approved` ? `Мақұлданды` : `Мұғалім тексерісінде`;
+        statusEl.dataset.status = deed.status === `approved` ? `ok` : `pending`;
+      }
+      if (dateEl) dateEl.textContent = deed.createdAt;
+      if (typeEl) typeEl.textContent = deed.type;
+      if (valEl) valEl.textContent = `${meta.num}. ${meta.name}`;
+      if (descEl) descEl.textContent = deed.desc;
+      if (learnedEl) learnedEl.textContent = `«${deed.learned}»`;
+      if (authorEl) authorEl.textContent = `Оқушы: ${deed.studentName}${deed.isMission ? ` • Бүгінгі миссия` : ``}`;
+      if (counterEl) counterEl.textContent = `${idx + 1} / ${list.length}`;
+    }
+
+    /* ========================
+       7. Goodness Map & Charts
+    ======================== */
+    function getFilteredMapDeeds() {
+      const gradeFilter = (document.getElementById(`filter-grade`) || {}).value || `all`;
+      const valFilter = (document.getElementById(`filter-value`) || {}).value || `all`;
+      const statusFilter = (document.getElementById(`filter-status`) || {}).value || `all`;
+      const query = ((document.getElementById(`filter-search`) || {}).value || ``).trim().toLowerCase();
+
+      return appState.deeds.filter((d) => {
+        if (d.status === `rejected`) return false;
+        if (statusFilter !== `all` && d.status !== statusFilter) return false;
+        if (valFilter !== `all` && d.valueId !== valFilter) return false;
+        if (gradeFilter === `primary` && (d.grade < 1 || d.grade > 4)) return false;
+        else if (gradeFilter === `middle` && (d.grade < 5 || d.grade > 9)) return false;
+        else if (gradeFilter === `high` && (d.grade < 10 || d.grade > 11)) return false;
+        else if (![`all`, `primary`, `middle`, `high`].includes(gradeFilter) && d.grade !== parseInt(gradeFilter, 10)) {
+          return false;
+        }
+        if (query) {
+          const hay = `${d.type} ${d.desc} ${d.learned} ${d.studentName}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+    }
+
+    function resetMapFilters() {
+      const g = document.getElementById(`filter-grade`);
+      const v = document.getElementById(`filter-value`);
+      const s = document.getElementById(`filter-status`);
+      const q = document.getElementById(`filter-search`);
+      if (g) g.value = `all`;
+      if (v) v.value = `all`;
+      if (s) s.value = `all`;
+      if (q) q.value = ``;
+      renderMapAndCharts();
+    }
+
+    function renderMapAndCharts() {
+      const list = getFilteredMapDeeds();
+      const chip = document.getElementById(`map-filtered-chip`);
+      if (chip) chip.textContent = `Көрсетілгені: ${list.length} іс`;
+
+      renderMapCards(list);
+      renderCharts(list);
+    }
+
+    function renderMapCards(list) {
+      const container = document.getElementById(`map-cards-container`);
+      if (!container) return;
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1;">
+            <div style="font-weight:700;color:var(--on-surface);">Таңдалған сүзгі бойынша жазба табылмады</div>
+            <div>Басқа сыныпты немесе құндылықты таңдап көріңіз не сүзгіні тазартыңыз.</div>
+            <button type="button" class="btn btn-sm btn-outline" onclick="resetMapFilters()">Сүзгіні тазарту</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map((d) => {
+        const meta = getValueMeta(d.valueId);
+        const statusText = d.status === `approved` ? `Мақұлданды` : `Күтуде`;
+        const statusAttr = d.status === `approved` ? `ok` : `pending`;
+        return `
+          <article class="deed-card" style="border-left-color: var(${meta.colorVar});">
+            <div class="deed-card-head">
+              <span class="chip" data-status="info">${d.grade} «${escapeHtml(d.section)}» сынып</span>
+              <span class="chip" data-status="${statusAttr}">${statusText}</span>
+            </div>
+            <div style="font-family:var(--font-headline);font-weight:700;font-size:1rem;color:var(--on-surface);">
+              ${escapeHtml(d.type)}
+            </div>
+            <div style="font-size:0.84rem;font-weight:700;color:var(${meta.colorVar});">
+              ${escapeHtml(meta.num)}. ${escapeHtml(meta.name)}
+            </div>
+            <p style="margin:0;color:var(--on-surface-variant);font-size:0.92rem;">
+              ${escapeHtml(d.desc)}
+            </p>
+            <blockquote class="reflection-quote" style="font-size:0.86rem;">
+              Үйренгенім: ${escapeHtml(d.learned)}
+            </blockquote>
+            <div class="deed-meta" style="display:flex;justify-content:space-between;gap:8px;margin-top:auto;">
+              <span>${escapeHtml(d.studentName)}</span>
+              <span>${escapeHtml(d.createdAt)}</span>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function renderCharts(filteredList) {
+      if (typeof Chart === `undefined`) return;
+
+      const valuesCanvas = document.getElementById(`values-chart`);
+      const gradesCanvas = document.getElementById(`grades-chart`);
+      if (!valuesCanvas || !gradesCanvas) return;
+
+      const valCounts = ADAL_VALUES.map((v) => filteredList.filter((d) => d.valueId === v.id).length);
+      const valColors = ADAL_VALUES.map((v) => getCssColor(v.colorVar));
+      const valLabels = ADAL_VALUES.map((v) => v.short);
+
+      if (valuesChartInstance) {
+        valuesChartInstance.destroy();
+      }
+      valuesChartInstance = new Chart(valuesCanvas, {
+        type: `bar`,
+        data: {
+          labels: valLabels,
+          datasets: [{
+            label: `Істер саны`,
+            data: valCounts,
+            backgroundColor: valColors,
+            borderRadius: 6,
+            maxBarThickness: 28
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              ticks: { stepSize: 1, precision: 0 }
+            },
+            y: {
+              grid: { display: false }
+            }
+          }
+        }
+      });
+
+      const grades = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+      const approvedByGrade = grades.map((g) => filteredList.filter((d) => d.grade === g && d.status === `approved`).length);
+      const pendingByGrade = grades.map((g) => filteredList.filter((d) => d.grade === g && d.status === `pending`).length);
+
+      if (gradesChartInstance) {
+        gradesChartInstance.destroy();
+      }
+      gradesChartInstance = new Chart(gradesCanvas, {
+        type: `bar`,
+        data: {
+          labels: grades.map((g) => `${g}-с.`),
+          datasets: [
+            {
+              label: `Мақұлданған`,
+              data: approvedByGrade,
+              backgroundColor: getCssColor(`--emerald`),
+              borderRadius: 5
+            },
+            {
+              label: `Күтуде`,
+              data: pendingByGrade,
+              backgroundColor: getCssColor(`--data-6`),
+              borderRadius: 5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: `bottom` }
+          },
+          scales: {
+            x: {
+              stacked: true,
+              grid: { display: false }
+            },
+            y: {
+              stacked: true,
+              beginAtZero: true,
+              ticks: { stepSize: 1, precision: 0 }
+            }
+          }
+        }
+      });
+    }
+
+    /* ========================
+       8. Six Adal Azamat Values
+    ======================== */
+    function renderValuesSection() {
+      const grid = document.getElementById(`values-grid-container`);
+      if (!grid) return;
+
+      grid.innerHTML = ADAL_VALUES.map((v) => {
+        const count = appState.deeds.filter((d) => d.valueId === v.id && d.status !== `rejected`).length;
+        return `
+          <article class="value-card" style="border-top-color: var(${v.colorVar});">
+            <div class="value-card-top">
+              <span class="value-num">${v.num}</span>
+              <span class="chip" data-status="info">${count} ізгі іс</span>
+            </div>
+            <h3 class="value-title">${escapeHtml(v.name)}</h3>
+            <p style="margin:0;color:var(--on-surface-variant);font-size:0.93rem;">${escapeHtml(v.summary)}</p>
+            <div id="val-detail-${v.id}" class="value-details">
+              <div style="margin-bottom:6px;"><strong>Жобалар:</strong> ${escapeHtml(v.projects)}</div>
+              <div><strong>Компоненттер:</strong> ${escapeHtml(v.components)}</div>
+            </div>
+            <div class="btn-row" style="margin-top:auto;padding-top:var(--space-xs);">
+              <button type="button" class="btn btn-sm btn-outline" onclick="toggleValueDetail('${v.id}', this)">Толығырақ</button>
+              <button type="button" class="btn btn-sm btn-outline-emerald" onclick="selectValueAndScroll('${v.id}')">Іс тіркеу</button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function toggleValueDetail(valueId, btnEl) {
+      const box = document.getElementById(`val-detail-${valueId}`);
+      if (!box) return;
+      const isOpen = box.classList.toggle(`is-open`);
+      if (btnEl) btnEl.textContent = isOpen ? `Жасыру` : `Толығырақ`;
+    }
+
+    function selectValueAndScroll(valueId) {
+      const sel = document.getElementById(`deed-value`);
+      if (sel) sel.value = valueId;
+      const sec = document.getElementById(`tirkelu`);
+      if (sec) sec.scrollIntoView({ behavior: `smooth` });
+    }
+
+    /* ========================
+       9. Teacher Cabinet
+    ======================== */
+    async function handleTeacherLogin(event) {
+      event.preventDefault();
+      hideFeedback(`teacher-login-error`);
+      const userEl = document.getElementById(`teacher-user`);
+      const passEl = document.getElementById(`teacher-pass`);
+      const user = (userEl ? userEl.value : ``).trim().toLowerCase();
+      const pass = (passEl ? passEl.value : ``).trim();
+
+      if ((user === `mugalim` || user === `admin`) && pass === `adal2026`) {
+        appState.teacherLoggedIn = true;
+        await persistState();
+        renderTeacherSection();
+      } else {
+        showFeedback(`teacher-login-error`, `error`, `Логин немесе құпия сөз қате. Демо кіру үшін: логин «mugalim», құпия сөз «adal2026».`);
+      }
+    }
+
+    async function demoLoginTeacher() {
+      const userEl = document.getElementById(`teacher-user`);
+      const passEl = document.getElementById(`teacher-pass`);
+      if (userEl) userEl.value = `mugalim`;
+      if (passEl) passEl.value = `adal2026`;
+      appState.teacherLoggedIn = true;
+      hideFeedback(`teacher-login-error`);
+      await persistState();
+      renderTeacherSection();
+    }
+
+    async function logoutTeacher() {
+      appState.teacherLoggedIn = false;
+      await persistState();
+      renderTeacherSection();
+    }
+
+    function setModTab(tab, btnEl) {
+      uiState.modTab = tab;
+      document.querySelectorAll(`[data-mod-tab]`).forEach((b) => b.classList.remove(`is-active`));
+      if (btnEl) btnEl.classList.add(`is-active`);
+      renderTeacherDashboard();
+    }
+
+    function renderTeacherSection() {
+      const loginView = document.getElementById(`teacher-login-view`);
+      const dashView = document.getElementById(`teacher-dashboard-view`);
+      const statusChip = document.getElementById(`teacher-auth-status-chip`);
+
+      if (appState.teacherLoggedIn) {
+        if (loginView) loginView.style.display = `none`;
+        if (dashView) dashView.style.display = `flex`;
+        if (statusChip) {
+          statusChip.textContent = `Белсенді сессия`;
+          statusChip.dataset.status = `ok`;
+        }
+        renderTeacherDashboard();
+      } else {
+        if (loginView) loginView.style.display = `grid`;
+        if (dashView) dashView.style.display = `none`;
+        if (statusChip) {
+          statusChip.textContent = `Авторизация қажет`;
+          statusChip.dataset.status = `pending`;
+        }
+      }
+    }
+
+    function renderTeacherDashboard() {
+      const pending = appState.deeds.filter((d) => d.status === `pending`);
+      const approved = appState.deeds.filter((d) => d.status === `approved`);
+      const rejected = appState.deeds.filter((d) => d.status === `rejected`);
+
+      const decided = approved.length + rejected.length;
+      const rate = decided > 0 ? Math.round((approved.length / decided) * 100) : 100;
+
+      // Top grade
+      const gradeCounts = {};
+      approved.forEach((d) => {
+        gradeCounts[d.grade] = (gradeCounts[d.grade] || 0) + 1;
+      });
+      let topGrade = `—`;
+      let maxG = 0;
+      Object.keys(gradeCounts).forEach((g) => {
+        if (gradeCounts[g] > maxG) {
+          maxG = gradeCounts[g];
+          topGrade = `${g}-сынып (${maxG})`;
+        }
+      });
+
+      // Top value
+      const valCounts = {};
+      approved.forEach((d) => {
+        valCounts[d.valueId] = (valCounts[d.valueId] || 0) + 1;
+      });
+      let topVal = `—`;
+      let maxV = 0;
+      Object.keys(valCounts).forEach((vid) => {
+        if (valCounts[vid] > maxV) {
+          maxV = valCounts[vid];
+          topVal = getValueMeta(vid).name;
+        }
+      });
+
+      const setTxt = (id, v) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(v);
+      };
+      setTxt(`teacher-summary-line`, `Жүйеде барлығы ${appState.deeds.length} жазба • Тексеру кезегінде: ${pending.length}`);
+      setTxt(`t-stat-pending`, pending.length);
+      setTxt(`t-stat-rate`, `${rate}%`);
+      setTxt(`t-stat-topgrade`, topGrade);
+      setTxt(`t-stat-topvalue`, topVal);
+
+      setTxt(`tab-count-pending`, pending.length);
+      setTxt(`tab-count-approved`, approved.length);
+      setTxt(`tab-count-rejected`, rejected.length);
+      setTxt(`tab-count-all`, appState.deeds.length);
+
+      const approveAllBtn = document.getElementById(`approve-all-btn`);
+      if (approveAllBtn) approveAllBtn.disabled = pending.length === 0;
+
+      const listEl = document.getElementById(`teacher-mod-list`);
+      if (!listEl) return;
+
+      let items = appState.deeds;
+      if (uiState.modTab !== `all`) {
+        items = appState.deeds.filter((d) => d.status === uiState.modTab);
+      }
+
+      if (items.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <div style="font-weight:700;color:var(--on-surface);">Бұл бөлімде жазба жоқ</div>
+            <div>Оқушылар жаңа ізгі істерді тіркеген кезде олар осы жерде пайда болады.</div>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = items.map((d) => {
+        const meta = getValueMeta(d.valueId);
+        const stLabel = d.status === `approved` ? `Мақұлданды` : (d.status === `rejected` ? `Қабылданбады` : `Күтуде`);
+        const stAttr = d.status === `approved` ? `ok` : (d.status === `rejected` ? `rejected` : `pending`);
+        return `
+          <div class="mod-item" data-status="${escapeHtml(d.status)}">
+            <div class="deed-card-head">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="chip" data-status="info">${d.grade} «${escapeHtml(d.section)}» сынып</span>
+                <strong>${escapeHtml(d.studentName)}</strong>
+                <span class="deed-meta">${escapeHtml(d.createdAt)}</span>
+              </div>
+              <span class="chip" data-status="${stAttr}">${stLabel}</span>
+            </div>
+            <div style="font-weight:700;color:var(--on-surface);">${escapeHtml(d.type)}</div>
+            <div style="font-size:0.83rem;font-weight:700;color:var(${meta.colorVar});">${escapeHtml(meta.num)}. ${escapeHtml(meta.name)}</div>
+            <div style="font-size:0.9rem;color:var(--on-surface-variant);"><strong>Сипаттама:</strong> ${escapeHtml(d.desc)}</div>
+            <div style="font-size:0.88rem;color:var(--on-surface);"><strong>Не үйренді:</strong> «${escapeHtml(d.learned)}»</div>
+            <div class="btn-row" style="margin-top:4px;">
+              ${d.status !== `approved` ? `<button type="button" class="btn btn-sm btn-emerald" onclick="moderateDeed('${escapeHtml(d.id)}', 'approved')">Мақұлдау</button>` : ``}
+              ${d.status !== `rejected` ? `<button type="button" class="btn btn-sm btn-danger-outline" onclick="moderateDeed('${escapeHtml(d.id)}', 'rejected')">Қабылдамау</button>` : ``}
+              <button type="button" class="btn btn-sm btn-outline" onclick="deleteDeed('${escapeHtml(d.id)}', this)">Өшіру</button>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    async function moderateDeed(deedId, nextStatus) {
+      appState.deeds = appState.deeds.map((d) => (d.id === deedId ? { ...d, status: nextStatus } : d));
+      await persistState();
+      renderAll();
+    }
+
+    async function approveAllPending() {
+      appState.deeds = appState.deeds.map((d) => (d.status === `pending` ? { ...d, status: `approved` } : d));
+      await persistState();
+      renderAll();
+    }
+
+    async function deleteDeed(deedId, btnEl) {
+      if (btnEl && btnEl.dataset.armed !== `true`) {
+        btnEl.dataset.armed = `true`;
+        btnEl.textContent = `Растау (өшіру)`;
+        return;
+      }
+      appState.deeds = appState.deeds.filter((d) => d.id !== deedId);
+      await persistState();
+      renderAll();
+    }
+
+    async function handleMissionAdd(event) {
+      event.preventDefault();
+      hideFeedback(`mission-form-feedback`);
+      const tEl = document.getElementById(`new-mission-title`);
+      const vEl = document.getElementById(`new-mission-value`);
+      const dEl = document.getElementById(`new-mission-desc`);
+      if (!tEl || !vEl || !dEl) return;
+
+      const title = tEl.value.trim();
+      const valueId = vEl.value;
+      const desc = dEl.value.trim();
+
+      if (title.length < 5 || desc.length < 8) {
+        showFeedback(`mission-form-feedback`, `error`, `Миссия атауы мен сипаттамасын толық жазыңыз.`);
+        return;
+      }
+
+      const now = new Date();
+      const todayStr = `${String(now.getDate()).padStart(2, `0`)}.${String(now.getMonth() + 1).padStart(2, `0`)}.${now.getFullYear()}`;
+      const newMission = {
+        id: `m-${Date.now()}`,
+        title: title,
+        desc: desc,
+        valueId: valueId,
+        date: todayStr,
+        active: true
+      };
+
+      appState.missions = [
+        newMission,
+        ...appState.missions.map((m) => ({ ...m, active: false }))
+      ];
+      await persistState();
+
+      const form = document.getElementById(`mission-form`);
+      if (form) form.reset();
+      renderMissions();
+      showFeedback(`mission-form-feedback`, `success`, `Жаңа миссия қосылып, бүгінгі белсенді миссия ретінде жарияланды.`);
+    }
+
+    function exportDeedsCsv() {
+      const headers = [`ID`, `Сыныбы`, `Оқушы`, `Іс түрі`, `Құндылық`, `Сипаттама`, `Не үйренді`, `Мәртебе`, `Уақыты`];
+      const rows = appState.deeds.map((d) => {
+        const meta = getValueMeta(d.valueId);
+        return [
+          d.id,
+          `${d.grade} ${d.section}`,
+          d.studentName,
+          d.type,
+          meta.name,
+          d.desc,
+          d.learned,
+          d.status,
+          d.createdAt
+        ].map((cell) => `"${String(cell || ``).replace(/"/g, `""`)}"`).join(`,`);
+      });
+      const csvContent = `\uFEFF` + [headers.join(`,`), ...rows].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `izgi-iz-esep.csv`
+        });
+      }
+    }
+
+    async function resetDemoState(btnEl) {
+      if (btnEl && btnEl.dataset.armed !== `true`) {
+        btnEl.dataset.armed = `true`;
+        btnEl.textContent = `Растау (қалпына келтіру)`;
+        return;
+      }
+      if (btnEl) {
+        btnEl.dataset.armed = `false`;
+        btnEl.textContent = `Бастапқы деректер`;
+      }
+      const wasLoggedIn = appState.teacherLoggedIn;
+      appState = cloneDefaults();
+      appState.teacherLoggedIn = wasLoggedIn;
+      uiState.selectedLeafId = null;
+      await persistState();
+      renderAll();
+    }
+
+    /* ========================
+       10. Pure JS QR Code SVG
+    ======================== */
+    const QR_EXP = new Uint8Array(512);
+    const QR_LOG = new Uint8Array(256);
+    (function initGalois() {
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        QR_EXP[i] = x;
+        QR_LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) QR_EXP[i] = QR_EXP[i - 255];
+    })();
+
+    function qrGfMul(a, b) {
+      if (a === 0 || b === 0) return 0;
+      return QR_EXP[QR_LOG[a] + QR_LOG[b]];
+    }
+
+    function qrRsGenPoly(deg) {
+      let poly = [1];
+      for (let i = 0; i < deg; i++) {
+        const next = new Array(poly.length + 1).fill(0);
+        const factor = QR_EXP[i];
+        for (let j = 0; j < poly.length; j++) {
+          next[j] ^= poly[j];
+          next[j + 1] ^= qrGfMul(poly[j], factor);
+        }
+        poly = next;
+      }
+      return poly;
+    }
+
+    function qrRsEncode(data, eccLen) {
+      const gen = qrRsGenPoly(eccLen);
+      const msg = new Uint8Array(data.length + eccLen);
+      msg.set(data);
+      for (let i = 0; i < data.length; i++) {
+        const coef = msg[i];
+        if (coef !== 0) {
+          for (let j = 0; j < gen.length; j++) {
+            msg[i + j] ^= qrGfMul(gen[j], coef);
+          }
+        }
+      }
+      return msg.slice(data.length);
+    }
+
+    function qrFormatBits(mask) {
+      const data = (1 << 3) | mask;
+      let d = data << 10;
+      const g = 0x537;
+      for (let i = 4; i >= 0; i--) {
+        if ((d >> (i + 10)) & 1) d ^= (g << i);
+      }
+      return ((data << 10) | d) ^ 0x5412;
+    }
+
+    function buildQrMatrix(text) {
+      const bytes = Array.from(new TextEncoder().encode(text || `https://example.com/izgi-iz`));
+      const specs = [
+        { v: 1, data: 19, ecc: 7, maxBytes: 17 },
+        { v: 2, data: 34, ecc: 10, maxBytes: 32 },
+        { v: 3, data: 55, ecc: 15, maxBytes: 53 },
+        { v: 4, data: 80, ecc: 20, maxBytes: 78 },
+        { v: 5, data: 108, ecc: 26, maxBytes: 106 }
+      ];
+      const trimmed = bytes.slice(0, 106);
+      const spec = specs.find((s) => trimmed.length <= s.maxBytes) || specs[4];
+
+      // Build bit stream: 0100 + 8-bit count + bytes + terminator + pad
+      const bits = [];
+      const pushBits = (val, len) => {
+        for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+      };
+      pushBits(4, 4);
+      pushBits(trimmed.length, 8);
+      trimmed.forEach((b) => pushBits(b, 8));
+      const totalDataBits = spec.data * 8;
+      const termLen = Math.min(4, totalDataBits - bits.length);
+      pushBits(0, termLen);
+      while (bits.length % 8 !== 0) bits.push(0);
+
+      const dataBytes = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let byte = 0;
+        for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+        dataBytes.push(byte);
+      }
+      let padToggle = 0;
+      while (dataBytes.length < spec.data) {
+        dataBytes.push(padToggle % 2 === 0 ? 0xec : 0x11);
+        padToggle++;
+      }
+
+      const eccBytes = qrRsEncode(dataBytes, spec.ecc);
+      const allCodewords = dataBytes.concat(Array.from(eccBytes));
+      const allBits = [];
+      allCodewords.forEach((b) => {
+        for (let i = 7; i >= 0; i--) allBits.push((b >> i) & 1);
+      });
+      const remBits = spec.v === 1 ? 0 : 7;
+      for (let i = 0; i < remBits; i++) allBits.push(0);
+
+      const size = 17 + 4 * spec.v;
+      const modules = Array.from({ length: size }, () => new Uint8Array(size));
+      const reserved = Array.from({ length: size }, () => new Uint8Array(size));
+
+      const setMod = (r, c, val, isRes) => {
+        if (r < 0 || r >= size || c < 0 || c >= size) return;
+        modules[r][c] = val ? 1 : 0;
+        if (isRes) reserved[r][c] = 1;
+      };
+
+      const drawFinder = (r0, c0) => {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r;
+            const cc = c0 + c;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            const onBorder = r === -1 || r === 7 || c === -1 || c === 7;
+            const dark = !onBorder && (
+              r === 0 || r === 6 || c === 0 || c === 6 ||
+              (r >= 2 && r <= 4 && c >= 2 && c <= 4)
+            );
+            setMod(rr, cc, dark ? 1 : 0, true);
+          }
+        }
+      };
+
+      drawFinder(0, 0);
+      drawFinder(0, size - 7);
+      drawFinder(size - 7, 0);
+
+      if (spec.v >= 2) {
+        const ar = size - 7;
+        const ac = size - 7;
+        for (let r = -2; r <= 2; r++) {
+          for (let c = -2; c <= 2; c++) {
+            const dark = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0);
+            setMod(ar + r, ac + c, dark ? 1 : 0, true);
+          }
+        }
+      }
+
+      for (let i = 8; i <= size - 9; i++) {
+        setMod(6, i, i % 2 === 0 ? 1 : 0, true);
+        setMod(i, 6, i % 2 === 0 ? 1 : 0, true);
+      }
+
+      setMod(4 * spec.v + 9, 8, 1, true);
+
+      // Reserve format areas
+      for (let i = 0; i <= 8; i++) {
+        if (i !== 6) {
+          reserved[8][i] = 1;
+          reserved[i][8] = 1;
+        }
+      }
+      for (let i = size - 8; i < size; i++) reserved[8][i] = 1;
+      for (let i = size - 7; i < size; i++) reserved[i][8] = 1;
+
+      // Place data bits
+      let bitIdx = 0;
+      let up = true;
+      for (let col = size - 1; col >= 1; col -= 2) {
+        if (col === 6) col--;
+        for (let step = 0; step < size; step++) {
+          const r = up ? size - 1 - step : step;
+          for (let offset = 0; offset < 2; offset++) {
+            const c = col - offset;
+            if (!reserved[r][c]) {
+              modules[r][c] = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+            }
+          }
+        }
+        up = !up;
+      }
+
+      // Mask 0..7 evaluation
+      const maskFn = [
+        (r, c) => (r + c) % 2 === 0,
+        (r, c) => r % 2 === 0,
+        (r, c) => c % 3 === 0,
+        (r, c) => (r + c) % 3 === 0,
+        (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+        (r, c) => ((r * c) % 2) + ((r * c) % 3) === 0,
+        (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2 === 0,
+        (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0
+      ];
+
+      let bestMask = 0;
+      let bestScore = Infinity;
+      let bestGrid = null;
+
+      for (let m = 0; m < 8; m++) {
+        const cand = modules.map((row, r) => row.map((val, c) => {
+          if (reserved[r][c]) return val;
+          return maskFn[m](r, c) ? (val ^ 1) : val;
+        }));
+        // Write format bits
+        const fmt = qrFormatBits(m);
+        for (let i = 0; i < 6; i++) cand[8][i] = (fmt >> (14 - i)) & 1;
+        cand[8][7] = (fmt >> 8) & 1;
+        cand[8][8] = (fmt >> 7) & 1;
+        cand[7][8] = (fmt >> 6) & 1;
+        for (let i = 0; i < 6; i++) cand[5 - i][8] = (fmt >> (5 - i)) & 1;
+        for (let i = 0; i < 7; i++) cand[size - 1 - i][8] = (fmt >> (14 - i)) & 1;
+        for (let i = 0; i < 8; i++) cand[8][size - 8 + i] = (fmt >> (7 - i)) & 1;
+
+        // Penalty rule 1 + simple balance
+        let score = 0;
+        let darkCount = 0;
+        for (let r = 0; r < size; r++) {
+          let run = 1;
+          for (let c = 0; c < size; c++) {
+            darkCount += cand[r][c];
+            if (c > 0 && cand[r][c] === cand[r][c - 1]) {
+              run++;
+              if (run === 5) score += 3;
+              else if (run > 5) score += 1;
+            } else {
+              run = 1;
+            }
+          }
+        }
+        for (let c = 0; c < size; c++) {
+          let run = 1;
+          for (let r = 1; r < size; r++) {
+            if (cand[r][c] === cand[r - 1][c]) {
+              run++;
+              if (run === 5) score += 3;
+              else if (run > 5) score += 1;
+            } else {
+              run = 1;
+            }
+          }
+        }
+        const pct = (darkCount * 100) / (size * size);
+        score += Math.floor(Math.abs(pct - 50) / 5) * 10;
+
+        if (score < bestScore) {
+          bestScore = score;
+          bestMask = m;
+          bestGrid = cand;
+        }
+      }
+
+      return { size, grid: bestGrid };
+    }
+
+    function buildQrSvgMarkup(text) {
+      const { size, grid } = buildQrMatrix(text);
+      const quiet = 4;
+      const total = size + quiet * 2;
+      const fg = getCssColor(`--on-surface`);
+      const bg = getCssColor(`--background`);
+      let rects = ``;
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (grid[r][c]) {
+            rects += `<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1" fill="${fg}"/>`;
+          }
+        }
+      }
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="240" height="240" shape-rendering="crispEdges" role="img" aria-label="QR-код">${`<rect width="${total}" height="${total}" fill="${bg}"/>`}${rects}</svg>`;
+    }
+
+    function renderQrCode() {
+      const inputEl = document.getElementById(`qr-url-input`);
+      const wrapEl = document.getElementById(`qr-svg-container`);
+      const previewEl = document.getElementById(`qr-url-preview`);
+      if (!wrapEl) return;
+      const urlText = (inputEl && inputEl.value.trim()) ? inputEl.value.trim() : `https://example.com/izgi-iz`;
+      wrapEl.innerHTML = buildQrSvgMarkup(urlText);
+      if (previewEl) previewEl.textContent = urlText;
+    }
+
+    function updateQrGradeParam() {
+      const gradeTag = (document.getElementById(`qr-grade-tag`) || {}).value || ``;
+      const inputEl = document.getElementById(`qr-url-input`);
+      if (!inputEl) return;
+      const base = `https://example.com/izgi-iz`;
+      inputEl.value = gradeTag ? `${base}?synyp=${gradeTag}` : base;
+      renderQrCode();
+    }
+
+    function copyQrLink() {
+      const inputEl = document.getElementById(`qr-url-input`);
+      const text = inputEl ? inputEl.value.trim() : `https://example.com/izgi-iz`;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(text).then(function () {
+          showFeedback(`qr-copy-feedback`, `success`, `Сілтеме буферге көшірілді: ${text}`);
+        }).catch(function () {
+          showFeedback(`qr-copy-feedback`, `success`, `Сілтеме дайын: ${text}`);
+        });
+      } else {
+        showFeedback(`qr-copy-feedback`, `success`, `Сілтеме дайын: ${text}`);
+      }
+    }
+
+    function downloadQrSvg() {
+      const inputEl = document.getElementById(`qr-url-input`);
+      const text = inputEl ? inputEl.value.trim() : `https://example.com/izgi-iz`;
+      const svgMarkup = buildQrSvgMarkup(text);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: svgMarkup,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `izgi-iz-qr.svg`
+        });
+      }
+      showFeedback(`qr-copy-feedback`, `success`, `QR-код SVG файлы жүктелді.`);
+    }
+
+    function toggleProjectorMode() {
+      uiState.projectorMode = !uiState.projectorMode;
+      const grid = document.getElementById(`qr-grid-wrap`);
+      const controls = document.getElementById(`qr-controls-panel`);
+      const btn = document.getElementById(`projector-toggle-btn`);
+      if (grid) grid.classList.toggle(`is-projector`, uiState.projectorMode);
+      if (controls) controls.style.display = uiState.projectorMode ? `none` : `block`;
+      if (btn) {
+        btn.innerHTML = `<i data-lucide="presentation" aria-hidden="true" style="width:16px;height:16px;"></i><span>${uiState.projectorMode ? `Баптауларға оралу` : `Проектор режимі`}</span>`;
+        if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+          lucide.createIcons();
+        }
+      }
+    }
+
+    /* ========================
+       11. Master Render & Boot
+    ======================== */
+    function renderAll() {
+      renderKpis();
+      renderMissions();
+      renderTree();
+      renderMapAndCharts();
+      renderValuesSection();
+      renderTeacherSection();
+      renderQrCode();
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, async function () {
+      await loadInitialState();
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>
